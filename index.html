@@ -438,7 +438,7 @@ img,svg,video{max-width:100%;height:auto}
 
 <header>
   <div class="wrap header-in">
-    <a class="logo" href="#home">TECH <span>REHAN</span></a>
+    <a class="logo" href="#home">Tec <span>Rehan</span></a>
     <div class="header-actions">
       <button class="icon-btn" id="themeBtn" aria-label="Toggle dark and light mode" title="Dark / Light">🌙</button>
       <button class="icon-btn burger" id="openNav" aria-label="Open menu"><i></i><i></i><i></i></button>
@@ -467,7 +467,7 @@ img,svg,video{max-width:100%;height:auto}
     <div class="reveal in">
       <div class="avail-badge"><i></i> Available for new projects</div>
       <div class="eyebrow">Hello, my name is</div>
-      <h1><span class="fill name-pink">Muhammad</span><br><span class="stroke">Rehan Tariq</span></h1>
+      <h1><span class="fill">Muhammad</span><br><span class="stroke name-pink">Rehan Tariq</span></h1>
       <div class="role">I am Web Developer</div>
       <p class="lead">I build premium websites, clean design and smart automation for businesses — from Khanpur, Pakistan, for clients everywhere. Fast delivery, honest communication, and work that actually brings customers.</p>
       <div class="cv-row">
@@ -1084,12 +1084,12 @@ document.getElementById('year').textContent=new Date().getFullYear();
         else if(musicOn&&analyser){
           var bin=2+Math.floor(Math.pow(i/N,1.4)*90);
           var v=freqData[Math.min(bin,freqData.length-1)]/255;
-          target=20+v*26+level*10+6*Math.sin(t*5+phases[i]);
+          target=13+v*14+level*5+3*Math.sin(t*2.6+phases[i]);
         }else{
-          target=28+14*Math.sin(t*4.2+phases[i])+9*Math.sin(t*2.7+i*0.45)+6*Math.sin(t*6.1+i*1.1);
+          target=16+6*Math.sin(t*2.0+phases[i])+4*Math.sin(t*1.4+i*0.45)+2*Math.sin(t*3.0+i*1.1);
         }
-        target=Math.max(8,Math.min(52,target));
-        vals[i]+=(target-vals[i])*(musicOn?0.35:0.22);
+        target=Math.max(6,Math.min(28,target));
+        vals[i]+=(target-vals[i])*(musicOn?0.18:0.12);
         var len=vals[i];
         bars[i].setAttribute('y',(250-210-len).toFixed(1));
         bars[i].setAttribute('height',len.toFixed(1));
