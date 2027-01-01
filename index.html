@@ -438,7 +438,7 @@ img,svg,video{max-width:100%;height:auto}
 
 <header>
   <div class="wrap header-in">
-    <a class="logo" href="#home">REHAN <span>TECH</span></a>
+    <a class="logo" href="#home">TECH <span>REHAN</span></a>
     <div class="header-actions">
       <button class="icon-btn" id="themeBtn" aria-label="Toggle dark and light mode" title="Dark / Light">🌙</button>
       <button class="icon-btn burger" id="openNav" aria-label="Open menu"><i></i><i></i><i></i></button>
@@ -1162,7 +1162,7 @@ document.getElementById('year').textContent=new Date().getFullYear();
     var now=ctx.currentTime;
     master.gain.cancelScheduledValues(now);
     master.gain.setValueAtTime(master.gain.value,now);
-    master.gain.linearRampToValueAtTime(musicOn?0.27:0,now+(musicOn?1.8:0.6));
+    master.gain.linearRampToValueAtTime(musicOn?0.27:0,now+(musicOn?0.25:0.4));
     if(musicOn){
       playChord(); pluck();
       chordTimer=setInterval(playChord,6500);
@@ -1173,8 +1173,8 @@ document.getElementById('year').textContent=new Date().getFullYear();
   });
   /* Automated sound: browsers block true autoplay, so start on first tap/scroll/key anywhere — no button */
   var autoStarted=false;
-  function autoStart(){ if(autoStarted||musicOn) return; autoStarted=true; btn.click(); }
-  ['pointerdown','touchstart','keydown','wheel'].forEach(function(ev){ window.addEventListener(ev,autoStart,{once:true,passive:true}); });
+  function autoStart(){ if(autoStarted||musicOn) return; autoStarted=true; btn.click(); if(ctx&&ctx.state==='suspended'){autoStarted=false;} } setTimeout(function(){ if(!musicOn){ btn.click(); if(ctx&&ctx.state==='suspended'){ musicOn=false; btn.classList.remove('on'); clearInterval(chordTimer); clearInterval(pluckTimer);} } },300);
+  ['pointerdown','touchstart','keydown','wheel','scroll','mousemove','click'].forEach(function(ev){ window.addEventListener(ev,autoStart,{once:true,passive:true}); });
 })();
 </script>
 </body>
