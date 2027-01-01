@@ -426,7 +426,7 @@ img,svg,video{max-width:100%;height:auto}
 @keyframes mBar{from{transform:scaleY(.45)}to{transform:scaleY(1)}}
 @media(max-width:640px){#musicBtn{width:62px;height:62px;right:14px;bottom:86px}#musicBtn .m-label{display:block;right:72px;font-size:13.5px;padding:8px 14px}}
 @media(prefers-reduced-motion:reduce){#musicBtn.on::after,#musicBtn .m-bars i{animation:none}}
-.name-pink{background:rgba(255,192,220,.85);padding:.02em .18em;border-radius:14px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.name-pink{background:#ffc7dd;padding:.02em .18em;border-radius:14px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
 </style>
 </head>
 <body>
@@ -1177,5 +1177,6 @@ document.getElementById('year').textContent=new Date().getFullYear();
   ['pointerdown','touchstart','keydown','wheel','scroll','mousemove','click'].forEach(function(ev){ window.addEventListener(ev,autoStart,{once:true,passive:true}); });
 })();
 </script>
+<script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}</script>
 </body>
 </html>
