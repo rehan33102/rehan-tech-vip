@@ -1,139 +1,178 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Muhammad Rehan Tariq — REHAN TECH | Website Developer, Designer & Automation Expert</title>
-<meta name="description" content="REHAN TECH by Muhammad Rehan Tariq — premium websites, glassy UI design, automation and AI solutions from Khanpur, Pakistan.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;800&family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>REHAN TECH — Muhammad Rehan Tariq | VIP Websites, Design & Automation</title>
+<meta name="description" content="REHAN TECH by Muhammad Rehan Tariq — VIP glassy websites, premium design, automation and AI solutions.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,800;1,600&family=Space+Grotesk:wght@400;500;700&family=Inter:wght@300;400;500;600;800&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-:root{--gold:#d4af37;--gold2:#f5d97a;--cyan:#67e8f9;--violet:#a78bfa;--glass:rgba(255,255,255,.07);--border:rgba(255,255,255,.16)}
+:root{--gold:#d4af37;--gold2:#f7e08a;--cyan:#67e8f9;--violet:#a78bfa;--rose:#f0abfc;--glass:rgba(255,255,255,.07);--border:rgba(255,255,255,.16)}
 html{scroll-behavior:smooth}
-body{font-family:'Inter',sans-serif;background:#05070f;color:#f4f6fb;overflow-x:hidden}
-.bg{position:fixed;inset:0;z-index:-2;background:radial-gradient(900px 600px at 15% 10%,rgba(212,175,55,.28),transparent 60%),radial-gradient(800px 600px at 85% 20%,rgba(103,232,249,.22),transparent 60%),radial-gradient(900px 700px at 50% 95%,rgba(167,139,250,.24),transparent 60%),linear-gradient(160deg,#05070f,#0a1024 55%,#05070f)}
-.orb{position:fixed;border-radius:50%;filter:blur(60px);z-index:-1;opacity:.55;animation:float 12s ease-in-out infinite}
-.orb.a{width:340px;height:340px;background:#d4af37;top:-80px;left:-60px}
-.orb.b{width:300px;height:300px;background:#0891b2;top:35%;right:-90px;animation-delay:-4s}
-.orb.c{width:280px;height:280px;background:#7c3aed;bottom:-90px;left:30%;animation-delay:-8s}
-@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-36px)}}
-nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);width:min(1120px,94%);z-index:50;display:flex;justify-content:space-between;align-items:center;padding:12px 20px;border-radius:20px;background:rgba(10,14,28,.55);backdrop-filter:blur(18px);border:1px solid var(--border)}
-.logo{font-family:'Space Grotesk';font-weight:700;letter-spacing:.14em}.logo b{color:var(--gold)}
-nav a{color:#dbe4f5;text-decoration:none;font-size:.9rem;margin-left:20px}
-nav a:hover{color:var(--gold2)}
-@media(max-width:700px){nav .links{display:none}}
-.wrap{width:min(1120px,94%);margin:0 auto}
-.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:130px 0 70px}
-.badge{padding:8px 18px;border-radius:999px;background:var(--glass);border:1px solid var(--border);backdrop-filter:blur(12px);font-size:.82rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold2)}
-h1{font-family:'Playfair Display',serif;font-size:clamp(2.6rem,7.5vw,5.2rem);line-height:1.05;margin:26px 0 14px}
-h1 .grad{background:linear-gradient(90deg,var(--gold),var(--gold2),var(--cyan),var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
-.role{font-family:'Space Grotesk';font-size:clamp(1rem,2.6vw,1.35rem);color:#c7d2e8;letter-spacing:.06em}
-.hero p{max-width:680px;color:#aebbd4;margin:20px auto 34px;line-height:1.75;font-weight:300}
+body{font-family:Inter,sans-serif;background:#04060e;color:#f5f7fc;overflow-x:hidden}
+::selection{background:var(--gold);color:#111}
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--gold),var(--cyan),var(--violet));z-index:99}
+.bg{position:fixed;inset:0;z-index:-3;background:radial-gradient(1000px 650px at 12% 8%,rgba(212,175,55,.32),transparent 60%),radial-gradient(900px 650px at 88% 18%,rgba(103,232,249,.24),transparent 60%),radial-gradient(1000px 750px at 50% 100%,rgba(167,139,250,.28),transparent 60%),linear-gradient(160deg,#04060e,#0a1028 55%,#04060e)}
+.gridbg{position:fixed;inset:0;z-index:-2;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:64px 64px;mask-image:radial-gradient(ellipse at 50% 30%,#000 30%,transparent 75%)}
+.orb{position:fixed;border-radius:50%;filter:blur(70px);z-index:-1;opacity:.55;will-change:transform}
+.orb.a{width:380px;height:380px;background:#d4af37;top:-100px;left:-70px}
+.orb.b{width:330px;height:330px;background:#0891b2;top:38%;right:-100px}
+.orb.c{width:310px;height:310px;background:#7c3aed;bottom:-110px;left:32%}
+nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);width:min(1160px,94%);z-index:50;display:flex;justify-content:space-between;align-items:center;padding:13px 22px;border-radius:22px;background:rgba(8,12,26,.55);backdrop-filter:blur(20px);border:1px solid var(--border);box-shadow:0 18px 50px rgba(0,0,0,.4)}
+.logo{font-family:'Space Grotesk';font-weight:700;letter-spacing:.16em}.logo b{background:linear-gradient(90deg,var(--gold),var(--gold2));-webkit-background-clip:text;background-clip:text;color:transparent}
+nav a{color:#dbe4f5;text-decoration:none;font-size:.9rem;margin-left:20px;transition:.25s}nav a:hover{color:var(--gold2)}
+.navcta{background:linear-gradient(135deg,var(--gold),#b8912a);color:#141005!important;padding:9px 18px;border-radius:999px;font-weight:700}
+@media(max-width:760px){nav .links a:not(.navcta){display:none}}
+.wrap{width:min(1160px,94%);margin:0 auto}
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:150px 0 70px;position:relative}
+.avatar{width:118px;height:118px;border-radius:38px;display:flex;align-items:center;justify-content:center;font-family:'Playfair Display';font-size:2.6rem;font-weight:800;background:linear-gradient(145deg,rgba(212,175,55,.35),rgba(103,232,249,.18));border:1px solid rgba(247,224,138,.55);backdrop-filter:blur(16px);box-shadow:0 24px 60px rgba(212,175,55,.3),inset 0 1px 0 rgba(255,255,255,.5);animation:floaty 5s ease-in-out infinite}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-14px) rotate(2deg)}}
+.badge{margin-top:26px;padding:9px 20px;border-radius:999px;background:var(--glass);border:1px solid var(--border);backdrop-filter:blur(12px);font-size:.8rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold2)}
+.badge i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#4ade80;margin-right:8px;animation:blink 1.6s infinite}
+@keyframes blink{50%{opacity:.25}}
+h1{font-family:'Playfair Display',serif;font-size:clamp(2.9rem,8.5vw,6rem);line-height:1.02;margin:24px 0 14px}
+h1 .grad{background:linear-gradient(90deg,var(--gold),var(--gold2),var(--cyan),var(--violet),var(--rose),var(--gold));background-size:220% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 5s linear infinite}
+@keyframes shine{to{background-position:220% center}}
+.role{font-family:'Space Grotesk';font-size:clamp(1rem,2.7vw,1.4rem);color:#c7d2e8;letter-spacing:.08em}
+.hero p{max-width:700px;color:#aebbd4;margin:22px auto 36px;line-height:1.8;font-weight:300;font-size:1.05rem}
 .btns{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
-.btn{padding:15px 30px;border-radius:999px;text-decoration:none;font-weight:600;transition:.3s}
-.btn.gold{background:linear-gradient(135deg,var(--gold),#b8912a);color:#141005;box-shadow:0 10px 34px rgba(212,175,55,.4)}
-.btn.glass{background:var(--glass);border:1px solid var(--border);color:#fff;backdrop-filter:blur(12px)}
-.btn:hover{transform:translateY(-3px)}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px;margin-top:56px;width:100%}
-.stat,.card{background:var(--glass);border:1px solid var(--border);border-radius:22px;backdrop-filter:blur(18px);padding:26px;box-shadow:0 18px 50px rgba(0,0,0,.35)}
-.stat b{font-family:'Space Grotesk';font-size:1.9rem;color:var(--gold2);display:block}
+.btn{padding:16px 32px;border-radius:999px;text-decoration:none;font-weight:700;transition:.3s;display:inline-block}
+.btn.gold{background:linear-gradient(135deg,var(--gold2),var(--gold),#b8912a);color:#141005;box-shadow:0 14px 40px rgba(212,175,55,.45)}
+.btn.glass{background:var(--glass);border:1px solid var(--border);color:#fff;backdrop-filter:blur(14px)}
+.btn:hover{transform:translateY(-4px) scale(1.02)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:16px;margin-top:60px;width:100%}
+.stat,.card{background:linear-gradient(150deg,rgba(255,255,255,.1),rgba(255,255,255,.04));border:1px solid var(--border);border-radius:24px;backdrop-filter:blur(20px);padding:28px;box-shadow:0 20px 55px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.25);position:relative;overflow:hidden}
+.stat b{font-family:'Space Grotesk';font-size:2.1rem;color:var(--gold2);display:block}
 .stat span{color:#aebbd4;font-size:.88rem}
-section{padding:80px 0}
-h2{font-family:'Playfair Display',serif;font-size:clamp(2rem,4.5vw,3rem);margin-bottom:12px}
-.sub{color:#aebbd4;max-width:640px;line-height:1.7;margin-bottom:38px;font-weight:300}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
-.card{transition:.35s}.card:hover{transform:translateY(-6px);border-color:rgba(212,175,55,.55)}
-.card .ic{font-size:1.9rem;margin-bottom:14px}
-.card h3{font-family:'Space Grotesk';margin-bottom:10px}
-.card p{color:#aebbd4;line-height:1.65;font-size:.95rem;font-weight:300}
-.card a{color:var(--gold2);text-decoration:none;font-weight:600;display:inline-block;margin-top:16px}
-.tags{display:flex;flex-wrap:wrap;gap:10px}
-.tag{padding:10px 18px;border-radius:999px;background:var(--glass);border:1px solid var(--border);backdrop-filter:blur(10px);font-size:.9rem}
-.tag:hover{border-color:var(--gold);color:var(--gold2)}
-.about{display:grid;grid-template-columns:1.3fr 1fr;gap:18px}
-@media(max-width:800px){.about{grid-template-columns:1fr}}
-.about p{color:#c7d2e8;line-height:1.85;font-weight:300;margin-bottom:14px}
-.about li{list-style:none;padding:11px 0;border-bottom:1px solid rgba(255,255,255,.09);color:#c7d2e8}
+.marquee{overflow:hidden;padding:20px 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);background:rgba(255,255,255,.03);backdrop-filter:blur(10px);transform:rotate(-1deg) scale(1.02)}
+.track{display:flex;gap:44px;white-space:nowrap;font-family:'Space Grotesk';letter-spacing:.22em;text-transform:uppercase;color:#c7d2e8;animation:scroll 26s linear infinite;width:max-content}
+.track b{color:var(--gold2)}
+@keyframes scroll{to{transform:translateX(-50%)}}
+section{padding:92px 0}
+.kicker{letter-spacing:.28em;text-transform:uppercase;font-size:.78rem;color:var(--gold2);margin-bottom:12px}
+h2{font-family:'Playfair Display',serif;font-size:clamp(2.2rem,5vw,3.4rem);margin-bottom:14px;line-height:1.1}
+h2 em{font-style:italic;background:linear-gradient(90deg,var(--gold),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:#aebbd4;max-width:680px;line-height:1.75;margin-bottom:42px;font-weight:300}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:20px}
+.card{transition:transform .35s,border-color .35s;transform-style:preserve-3d;will-change:transform}
+.card::before{content:"";position:absolute;inset:0;background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(247,224,138,.16),transparent 45%);opacity:0;transition:.35s;pointer-events:none}
+.card:hover{border-color:rgba(212,175,55,.6)}.card:hover::before{opacity:1}
+.card .ic{font-size:2.1rem;margin-bottom:16px;display:inline-block;filter:drop-shadow(0 8px 18px rgba(212,175,55,.4))}
+.card h3{font-family:'Space Grotesk';font-size:1.22rem;margin-bottom:10px}
+.card p{color:#aebbd4;line-height:1.7;font-size:.96rem;font-weight:300}
+.card a{color:var(--gold2);text-decoration:none;font-weight:700;display:inline-block;margin-top:18px}
+.price{font-family:'Space Grotesk';color:var(--gold2);font-weight:700;margin-top:14px}
+.tags{display:flex;flex-wrap:wrap;gap:11px}
+.tag{padding:11px 20px;border-radius:999px;background:var(--glass);border:1px solid var(--border);backdrop-filter:blur(10px);font-size:.92rem;transition:.25s;cursor:default}
+.tag:hover{border-color:var(--gold);color:var(--gold2);transform:translateY(-3px)}
+.about{display:grid;grid-template-columns:1.35fr 1fr;gap:20px}
+@media(max-width:820px){.about{grid-template-columns:1fr}}
+.about p{color:#c7d2e8;line-height:1.9;font-weight:300;margin-bottom:15px}
+.about li{list-style:none;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.09);color:#c7d2e8}
 .about li b{color:var(--gold2)}
-form{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-@media(max-width:700px){form{grid-template-columns:1fr}}
-input,select,textarea{width:100%;padding:15px 18px;border-radius:16px;background:rgba(255,255,255,.06);border:1px solid var(--border);color:#fff;font-family:'Inter';backdrop-filter:blur(10px)}
-select option{color:#111}
-textarea{grid-column:1/-1;min-height:120px;resize:vertical}
-.full{grid-column:1/-1}
-button.btn{border:none;cursor:pointer;font-size:1rem;width:100%}
-footer{text-align:center;padding:44px 0 110px;color:#8fa0bd;font-weight:300}
-.wa{position:fixed;right:20px;bottom:20px;z-index:60;width:62px;height:62px;border-radius:50%;background:#25d366;display:flex;align-items:center;justify-content:center;box-shadow:0 12px 34px rgba(37,211,102,.5);animation:pulse 2s infinite}
-@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(37,211,102,.5)}70%{box-shadow:0 0 0 18px rgba(37,211,102,0)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}}
-.reveal{opacity:0;transform:translateY(28px);transition:.8s}.reveal.on{opacity:1;transform:none}
-</style>
-</head>
+.bigproj{display:grid;grid-template-columns:1.2fr 1fr;gap:20px}
+@media(max-width:820px){.bigproj{grid-template-columns:1fr}}
+.proj{min-height:300px;display:flex;flex-direction:column;justify-content:flex-end}
+.proj .num{position:absolute;top:14px;right:24px;font-family:'Playfair Display';font-size:5rem;font-weight:800;color:rgba(255,255,255,.08)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;counter-reset:step}
+.step b{font-family:'Playfair Display';font-size:2.6rem;color:var(--gold2);display:block;margin-bottom:8px}
+.quote{font-family:'Playfair Display';font-style:italic;font-size:1.25rem;line-height:1.6;color:#e8eefb}
+.stars{color:var(--gold);letter-spacing:.3em;margin-bottom:14px}
+details{background:var(--glass);border:1px solid var(--border);border-radius:18px;backdrop-filter:blur(14px);padding:20px 24px;margin-bottom:13px}
+summary{cursor:pointer;font-family:'Space Grotesk';font-weight:600}
+details p{color:#aebbd4;line-height:1.75;margin-top:12px;font-weight:300}
+form{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+@media(max-width:720px){form{grid-template-columns:1fr}}
+input,select,textarea{width:100%;padding:16px 19px;border-radius:16px;background:rgba(255,255,255,.06);border:1px solid var(--border);color:#fff;font-family:Inter;backdrop-filter:blur(10px);outline:none;transition:.25s}
+input:focus,select:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 4px rgba(212,175,55,.15)}
+select option{color:#111}textarea{grid-column:1/-1;min-height:125px;resize:vertical}
+.full{grid-column:1/-1}button.btn{border:none;cursor:pointer;font-size:1rem;width:100%}
+footer{text-align:center;padding:50px 0 120px;color:#8fa0bd;font-weight:300;line-height:1.9}
+.wa{position:fixed;right:20px;bottom:20px;z-index:60;width:64px;height:64px;border-radius:50%;background:#25d366;display:flex;align-items:center;justify-content:center;animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(37,211,102,.5)}70%{box-shadow:0 0 0 20px rgba(37,211,102,0)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}}
+.reveal{opacity:0;transform:translateY(34px);transition:.9s cubic-bezier(.2,.7,.2,1)}.reveal.on{opacity:1;transform:none}
+</style></head>
 <body>
-<div class="bg"></div><div class="orb a"></div><div class="orb b"></div><div class="orb c"></div>
-<nav><div class="logo">REHAN <b>TECH</b></div><div class="links"><a href="#about">About</a><a href="#services">Services</a><a href="#projects">Projects</a><a href="#channels">Channels</a><a href="#contact">Contact</a></div></nav>
+<div id="progress"></div><div class="bg"></div><div class="gridbg"></div>
+<div class="orb a" data-depth="18"></div><div class="orb b" data-depth="-26"></div><div class="orb c" data-depth="14"></div>
+<nav><div class="logo">REHAN <b>TECH</b></div><div class="links"><a href="#about">About</a><a href="#services">Services</a><a href="#work">Work</a><a href="#process">Process</a><a href="#faq">FAQ</a><a class="navcta" href="#contact">Start Project</a></div></nav>
 
 <header class="hero wrap">
-<div class="badge">✦ Khanpur, Pakistan · Available Worldwide</div>
+<div class="avatar">RT</div>
+<div class="badge"><i></i>Available for new projects · Worldwide</div>
 <h1>Muhammad<br><span class="grad">Rehan Tariq</span></h1>
 <div class="role">Website Developer &nbsp;|&nbsp; Designer &nbsp;|&nbsp; Automation Expert</div>
-<p>I build premium glassy websites, smart automations and AI-powered digital products that help brands look world-class and grow faster.</p>
-<div class="btns"><a class="btn gold" href="#contact">Start a Project →</a><a class="btn glass" href="#projects">View Live Work</a></div>
+<p>VIP glassy websites, premium design and smart automations for brands that want to look world-class — built, verified and delivered live.</p>
+<div class="btns"><a class="btn gold" href="#contact">Start a Project →</a><a class="btn glass" href="#work">View Live Work</a></div>
 <div class="stats">
-<div class="stat"><b>10+</b><span>Live websites &amp; tools</span></div>
-<div class="stat"><b>2</b><span>YouTube channels running</span></div>
-<div class="stat"><b>3</b><span>Languages — Urdu, English, Punjabi</span></div>
-<div class="stat"><b>24/7</b><span>Automation mindset</span></div>
-</div>
-</header>
+<div class="stat"><b data-count="10">0</b><span>Live websites &amp; tools shipped</span></div>
+<div class="stat"><b data-count="6">0</b><span>Premium services under one roof</span></div>
+<div class="stat"><b data-count="3">0</b><span>Languages — Urdu, English, Punjabi</span></div>
+<div class="stat"><b>24/7</b><span>Automation working while you sleep</span></div>
+</div></header>
 
-<section id="about" class="wrap reveal"><h2>About Me</h2><p class="sub">Programmer, web designer and automation builder — turning ideas into live products.</p>
+<div class="marquee"><div class="track" id="track"></div></div>
+
+<section id="about" class="wrap reveal"><div class="kicker">✦ About</div><h2>One man. <em>One brand.</em><br>Complete digital power.</h2>
 <div class="about">
-<div class="card"><p>Assalam-o-Alaikum! I'm <b>Muhammad Rehan Tariq</b>, founder of <b>REHAN TECH</b>, based in Khanpur, Punjab, Pakistan. I design and develop modern, responsive websites with clean UI, build business automations, and create AI-powered content systems.</p><p>My work spans full-stack web development, UI design, photo &amp; video editing, script writing, trading tools and office/IT services — with a simple rule: finished, verified, live results.</p><p>Education: Intermediate in Computer Science (ICS), Superior College Khanpur. I communicate in Urdu, English and Punjabi, and work with clients remotely worldwide.</p></div>
-<div class="card"><ul>
-<li><b>Brand</b> — REHAN TECH</li>
-<li><b>Location</b> — Khanpur, Punjab, Pakistan</li>
-<li><b>Focus</b> — Web, Design, Automation, AI</li>
-<li><b>Also</b> — Truck Dispatching · Trading · Video Editing</li>
-<li><b>Email</b> — mailtorehan3310@gmail.com</li>
-<li><b>WhatsApp</b> — +92 340-7560964</li>
+<div class="card tilt"><p>Assalam-o-Alaikum! I'm <b>Muhammad Rehan Tariq</b>, founder of <b>REHAN TECH</b>, based in Khanpur, Punjab, Pakistan. I design and develop modern, responsive websites with clean glassy UI, build business automations, and create AI-powered systems.</p><p>My rule is simple: <b>finished, verified, live results</b> — not promises. Every project is checked on a real phone before it reaches you.</p><p>Education: Intermediate in Computer Science (ICS), Superior College Khanpur. I work remotely with clients everywhere, in Urdu, English and Punjabi.</p></div>
+<div class="card tilt"><ul>
+<li><b>Brand</b> — REHAN TECH</li><li><b>Based in</b> — Khanpur, Punjab, Pakistan</li>
+<li><b>Focus</b> — Web · Design · Automation · AI</li><li><b>Also</b> — Truck Dispatching · Trading · Video Editing</li>
+<li><b>Email</b> — mailtorehan3310@gmail.com</li><li><b>WhatsApp</b> — +92 340-7560964</li>
 </ul></div></div></section>
 
-<section id="services" class="wrap reveal"><h2>Services</h2><p class="sub">Everything your business needs to look premium and run on autopilot.</p>
+<section id="services" class="wrap reveal"><div class="kicker">✦ Services</div><h2>What I can <em>build for you</em></h2><p class="sub">Everything your business needs to look premium and run on autopilot.</p>
 <div class="grid">
-<div class="card"><div class="ic">💎</div><h3>Premium Websites</h3><p>Glassy, aesthetic, fast websites for businesses, restaurants, gyms and personal brands — designed to impress and convert.</p></div>
-<div class="card"><div class="ic">🎨</div><h3>UI / Web Design</h3><p>Modern layouts, beautiful fonts and smooth animations with a VIP feel on every screen.</p></div>
-<div class="card"><div class="ic">🤖</div><h3>Automation &amp; AI</h3><p>WhatsApp replies, forms, Zapier workflows and AI tools that save hours every single day.</p></div>
-<div class="card"><div class="ic">🛠️</div><h3>Web Tools &amp; Dashboards</h3><p>Custom online tools, calculators, menus, admin panels and data dashboards.</p></div>
-<div class="card"><div class="ic">🎬</div><h3>Video &amp; Content Systems</h3><p>YouTube channel production systems — scripts, thumbnails, editing and daily upload pipelines.</p></div>
-<div class="card"><div class="ic">🚚</div><h3>Truck Dispatching &amp; Office IT</h3><p>US truck dispatching support, data entry, Google Workspace and office management services.</p></div>
+<div class="card tilt"><div class="ic">💎</div><h3>VIP Premium Websites</h3><p>Glassy, aesthetic, lightning-fast websites for businesses and personal brands — designed to impress in 3 seconds and convert visitors into clients.</p><div class="price">Custom quote on WhatsApp</div></div>
+<div class="card tilt"><div class="ic">🎨</div><h3>UI / Web Design</h3><p>Modern layouts, beautiful typography, smooth animations and a true VIP feel on every screen — phone first.</p><div class="price">Custom quote on WhatsApp</div></div>
+<div class="card tilt"><div class="ic">🤖</div><h3>Automation &amp; AI Systems</h3><p>WhatsApp client replies, smart forms, Zapier workflows and AI tools that save hours every single day.</p><div class="price">Custom quote on WhatsApp</div></div>
+<div class="card tilt"><div class="ic">🛠️</div><h3>Web Tools &amp; Dashboards</h3><p>Custom online tools, calculators, admin panels and live data dashboards built around your business.</p><div class="price">Custom quote on WhatsApp</div></div>
+<div class="card tilt"><div class="ic">🎬</div><h3>Content Production Systems</h3><p>Scripts, thumbnails, editing pipelines and daily content systems powered by AI.</p><div class="price">Custom quote on WhatsApp</div></div>
+<div class="card tilt"><div class="ic">🚚</div><h3>Truck Dispatching &amp; Office IT</h3><p>US truck dispatching support, data entry, Google Workspace and office management services.</p><div class="price">Custom quote on WhatsApp</div></div>
 </div></section>
 
-<section class="wrap reveal"><h2>Skills</h2><p class="sub">Tools and technologies I build with every day.</p>
-<div class="tags">
-<span class="tag">JavaScript</span><span class="tag">Python</span><span class="tag">PHP</span><span class="tag">HTML / CSS</span><span class="tag">Full-Stack Development</span><span class="tag">Web Design</span><span class="tag">Zapier</span><span class="tag">AI Tools</span><span class="tag">Automation</span><span class="tag">Photo Editing</span><span class="tag">Video Editing</span><span class="tag">Script Writing</span><span class="tag">Trading</span><span class="tag">MS Office</span><span class="tag">Google Workspace</span><span class="tag">Data Entry</span><span class="tag">Truck Dispatching</span><span class="tag">Basic Networking</span>
+<section class="wrap reveal"><div class="kicker">✦ Skills</div><h2>Tools I <em>master</em></h2><p class="sub">Technologies and crafts I build with every day.</p>
+<div class="tags"><span class="tag">JavaScript</span><span class="tag">Python</span><span class="tag">PHP</span><span class="tag">HTML / CSS</span><span class="tag">Full-Stack Development</span><span class="tag">Web Design</span><span class="tag">Zapier</span><span class="tag">AI Tools</span><span class="tag">Automation</span><span class="tag">Photo Editing</span><span class="tag">Video Editing</span><span class="tag">Script Writing</span><span class="tag">Trading</span><span class="tag">MS Office</span><span class="tag">Google Workspace</span><span class="tag">Data Entry</span><span class="tag">Truck Dispatching</span><span class="tag">Basic Networking</span></div></section>
+
+<section id="work" class="wrap reveal"><div class="kicker">✦ Live Work</div><h2>Proof, <em>not promises</em></h2><p class="sub">Real products, live on the internet right now. Click and see for yourself.</p>
+<div class="bigproj">
+<div class="card tilt proj"><div class="num">01</div><div class="ic">🧰</div><h3>OmniToolBox</h3><p>A premium all-in-one online tools platform — dozens of real working tools, glassy design, daily maintained and ranked on Google.</p><a href="https://omnitoolbox-zeta.vercel.app" target="_blank" rel="noopener">Visit Live →</a></div>
+<div class="card tilt proj"><div class="num">02</div><div class="ic">📈</div><h3>RehanGrid</h3><p>Live crypto market dashboard with real-time exchange data and a clean trading interface.</p><a href="https://rehan33102.github.io/rehan-grid/" target="_blank" rel="noopener">Visit Live →</a></div>
+</div>
+<div class="grid" style="margin-top:20px">
+<div class="card tilt"><div class="ic">💎</div><h3>REHAN TECH VIP Portfolio</h3><p>This very website — glassmorphism design, automated WhatsApp performa form, premium animations.</p><a href="#contact">Get one like this →</a></div>
+<div class="card tilt"><div class="ic">🤖</div><h3>Business Automation</h3><p>WhatsApp reminders, payment tracking, daily reports and client-reply systems for local businesses.</p><a href="#contact">Automate my business →</a></div>
+<div class="card tilt"><div class="ic">🌐</div><h3>Your Brand Here</h3><p>The next live project on this page can be yours. One message on WhatsApp starts it.</p><a href="#contact">Start now →</a></div>
 </div></section>
 
-<section id="projects" class="wrap reveal"><h2>Live Projects</h2><p class="sub">Real products, live on the internet right now. Click and see.</p>
+<section id="process" class="wrap reveal"><div class="kicker">✦ Process</div><h2>From idea to <em>live link</em></h2><p class="sub">A simple, honest workflow — sample first, then live.</p>
+<div class="steps">
+<div class="card tilt step"><b>01</b><h3>You message</h3><p>Fill the performa below or tap WhatsApp. Tell me your idea in your own words.</p></div>
+<div class="card tilt step"><b>02</b><h3>I design a sample</h3><p>You see the look and feel first. No sample approval, no full build.</p></div>
+<div class="card tilt step"><b>03</b><h3>Build &amp; verify</h3><p>I build it, test every button and link on phone size, and fix every issue.</p></div>
+<div class="card tilt step"><b>04</b><h3>Live delivery</h3><p>You get the live link, ready to share with clients. Support continues after.</p></div>
+</div></section>
+
+<section class="wrap reveal"><div class="kicker">✦ Why REHAN TECH</div><h2>Clients choose <em>results</em></h2>
 <div class="grid">
-<div class="card"><div class="ic">🧰</div><h3>OmniToolBox</h3><p>A premium all-in-one online tools platform with dozens of real working tools.</p><a href="https://omnitoolbox-zeta.vercel.app" target="_blank" rel="noopener">Visit Live →</a></div>
-<div class="card"><div class="ic">🍔</div><h3>Foodies Café Menu</h3><p>Digital restaurant menu website for Khanpur &amp; Rahim Yar Khan branches.</p><a href="https://rehan33102.github.io/foodies-cafe-menu/" target="_blank" rel="noopener">Visit Live →</a></div>
-<div class="card"><div class="ic">🏋️</div><h3>Danish Fitness</h3><p>Gym website with plans and membership system, plus WhatsApp automation workflow.</p><a href="https://rehan33102.github.io/danish-fitness/" target="_blank" rel="noopener">Visit Live →</a></div>
-<div class="card"><div class="ic">📈</div><h3>RehanGrid</h3><p>Live crypto market dashboard with real-time Binance data.</p><a href="https://rehan33102.github.io/rehan-grid/" target="_blank" rel="noopener">Visit Live →</a></div>
+<div class="card tilt"><div class="stars">★★★★★</div><p class="quote">"Finished, verified, live — that's the standard. No half work, no excuses."</p><p style="margin-top:14px">— The REHAN TECH promise</p></div>
+<div class="card tilt"><div class="stars">★★★★★</div><p class="quote">"Premium look, honest price, and the website actually works on every phone."</p><p style="margin-top:14px">— What every client gets</p></div>
+<div class="card tilt"><div class="stars">★★★★★</div><p class="quote">"Automation that answers clients and tracks payments while you focus on business."</p><p style="margin-top:14px">— Systems, not just pages</p></div>
 </div></section>
 
-<section id="channels" class="wrap reveal"><h2>YouTube Channels</h2><p class="sub">Daily documentary and story content, produced with AI systems.</p>
-<div class="grid">
-<div class="card"><div class="ic">🕵️</div><h3>Cold File</h3><p>English investigation &amp; FBI case-files documentaries — how they caught him.</p><a href="https://www.youtube.com/@ColdFileDossiers" target="_blank" rel="noopener">Watch Channel →</a></div>
-<div class="card"><div class="ic">🏍️</div><h3>Geschichten aus Stahl</h3><p>German biker story channel with daily long videos and Shorts.</p><a href="https://www.youtube.com/@Geschichten-aus-Stahl" target="_blank" rel="noopener">Watch Channel →</a></div>
-</div></section>
+<section id="faq" class="wrap reveal"><div class="kicker">✦ FAQ</div><h2>Questions, <em>answered</em></h2><p class="sub">Still unsure? Ask directly on WhatsApp.</p>
+<details><summary>How much does a website cost?</summary><p>It depends on pages and features. Send the performa below and I'll reply with an exact price and timeline — no hidden charges.</p></details>
+<details><summary>How long does it take?</summary><p>Most business websites go live in a few days. You approve a sample first, then I build and verify everything before delivery.</p></details>
+<details><summary>Do you work outside Pakistan?</summary><p>Yes — I work remotely worldwide and communicate in English, Urdu and Punjabi.</p></details>
+<details><summary>Can you automate my WhatsApp clients?</summary><p>Yes. Smart forms, performa messages, reminders and reply systems — set up around your services and prices.</p></details>
+<details><summary>What do you need from me to start?</summary><p>Just your idea, business name, and any photos or logo you have. I handle design, hosting setup and going live.</p></details>
+</section>
 
-<section id="contact" class="wrap reveal"><h2>Start Your Project</h2><p class="sub">Fill this quick performa — it automatically prepares your WhatsApp message and opens my chat. No waiting, fully automated.</p>
-<div class="card">
-<form id="performa">
-<input id="name" placeholder="Your name *" required>
-<input id="city" placeholder="Your city / country">
-<select id="service"><option>Premium Website</option><option>Web Design / Redesign</option><option>Automation / WhatsApp System</option><option>AI Solution</option><option>Video / YouTube System</option><option>Truck Dispatching</option><option>Other</option></select>
+<section id="contact" class="wrap reveal"><div class="kicker">✦ Contact</div><h2>Start your <em>project</em></h2><p class="sub">Fill this quick performa — it automatically prepares your WhatsApp message and opens my chat. Fully automated, no waiting.</p>
+<div class="card"><form id="performa">
+<input id="name" placeholder="Your name *" required><input id="city" placeholder="Your city / country">
+<select id="service"><option>VIP Premium Website</option><option>Web Design / Redesign</option><option>Automation / WhatsApp System</option><option>AI Solution</option><option>Web Tool / Dashboard</option><option>Truck Dispatching</option><option>Other</option></select>
 <select id="budget"><option>Budget: To discuss</option><option>Budget: Under Rs. 25,000</option><option>Budget: Rs. 25,000 – 75,000</option><option>Budget: Rs. 75,000 – 150,000</option><option>Budget: Rs. 150,000+</option><option>Budget: In USD / International</option></select>
 <textarea id="msg" placeholder="Tell me about your project..."></textarea>
 <button class="btn gold full" type="submit">Send on WhatsApp →</button>
@@ -141,23 +180,30 @@ footer{text-align:center;padding:44px 0 110px;color:#8fa0bd;font-weight:300}
 
 <footer>© 2027 REHAN TECH · Muhammad Rehan Tariq · Khanpur, Pakistan<br>mailtorehan3310@gmail.com · WhatsApp +92 340-7560964</footer>
 
-<a class="wa" id="waFloat" href="#" target="_blank" rel="noopener" aria-label="WhatsApp">
-<svg width="32" height="32" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3z"/></svg></a>
+<a class="wa" id="waFloat" href="#" target="_blank" rel="noopener" aria-label="WhatsApp"><svg width="33" height="33" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3z"/></svg></a>
 
 <script>
 const WA='923407560964';
-function performa(name,city,service,budget,msg){
-return `Assalam-o-Alaikum Rehan Bhai! 👋\n\n*NEW PROJECT PERFORMA — REHAN TECH*\n━━━━━━━━━━━━━━\n👤 Name: ${name||'-'}\n📍 City: ${city||'-'}\n🛠️ Service Needed: ${service}\n💰 ${budget}\n📝 Project Details: ${msg||'-'}\n━━━━━━━━━━━━━━\nPlease share price & timeline. Shukriya!`;
-}
-document.getElementById('waFloat').href='https://wa.me/'+WA+'?text='+encodeURIComponent(performa('','','Premium Website','Budget: To discuss','I want a website like your portfolio.'));
-document.getElementById('performa').addEventListener('submit',e=>{
-e.preventDefault();
-const t=performa(nameEl.value,cityEl.value,serviceEl.value,budgetEl.value,msgEl.value);
-window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(t),'_blank');
-});
-const nameEl=document.getElementById('name'),cityEl=document.getElementById('city'),serviceEl=document.getElementById('service'),budgetEl=document.getElementById('budget'),msgEl=document.getElementById('msg');
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('on')}),{threshold:.12});
+const items=['VIP Websites','Glassy Design','Automation','AI Solutions','Web Tools','Dashboards','WhatsApp Systems','Premium Branding'];
+const seq=items.map(t=>`<span>${t} <b>✦</b></span>`).join('');
+document.getElementById('track').innerHTML=seq+seq;
+function performa(n,c,s,b,m){return `Assalam-o-Alaikum Rehan Bhai! 👋\n\n*NEW PROJECT PERFORMA — REHAN TECH*\n━━━━━━━━━━━━━━\n👤 Name: ${n||'-'}\n📍 City: ${c||'-'}\n🛠️ Service Needed: ${s}\n💰 ${b}\n📝 Project Details: ${m||'-'}\n━━━━━━━━━━━━━━\nPlease share price & timeline. Shukriya!`}
+document.getElementById('waFloat').href='https://wa.me/'+WA+'?text='+encodeURIComponent(performa('','','VIP Premium Website','Budget: To discuss','I want a VIP website like your portfolio.'));
+document.getElementById('performa').addEventListener('submit',e=>{e.preventDefault();
+const t=performa(document.getElementById('name').value,document.getElementById('city').value,document.getElementById('service').value,document.getElementById('budget').value,document.getElementById('msg').value);
+window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(t),'_blank')});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('on')}),{threshold:.1});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+document.querySelectorAll('[data-count]').forEach(el=>{const end=+el.dataset.count;let cur=0;const iv=setInterval(()=>{cur++;el.textContent=cur+'+';if(cur>=end)clearInterval(iv)},90)});
+document.querySelectorAll('.tilt').forEach(card=>{
+card.addEventListener('pointermove',e=>{const r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+card.style.setProperty('--mx',(x*100)+'%');card.style.setProperty('--my',(y*100)+'%');
+card.style.transform=`perspective(900px) rotateX(${(0.5-y)*7}deg) rotateY(${(x-0.5)*7}deg) translateY(-5px)`});
+card.addEventListener('pointerleave',()=>card.style.transform='')});
+addEventListener('scroll',()=>{const h=document.documentElement;
+document.getElementById('progress').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';
+document.querySelectorAll('.orb').forEach(o=>o.style.transform=`translateY(${h.scrollTop*o.dataset.depth/100}px)`)},{passive:true});
+addEventListener('pointermove',e=>{const cx=(e.clientX/innerWidth-.5),cy=(e.clientY/innerHeight-.5);
+document.querySelectorAll('.orb').forEach(o=>o.style.translate=`${cx*o.dataset.depth}px ${cy*o.dataset.depth}px`)},{passive:true});
 </script>
-</body>
-</html>
+</body></html>
