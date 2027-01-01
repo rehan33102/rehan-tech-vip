@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Muhammad Rehan Tariq — REHAN TECH | Website Developer, Designer & Automation Expert</title>
+<meta name="description" content="REHAN TECH by Muhammad Rehan Tariq — premium websites, glassy UI design, automation and AI solutions from Khanpur, Pakistan.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;800&family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--gold:#d4af37;--gold2:#f5d97a;--cyan:#67e8f9;--violet:#a78bfa;--glass:rgba(255,255,255,.07);--border:rgba(255,255,255,.16)}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:#05070f;color:#f4f6fb;overflow-x:hidden}
+.bg{position:fixed;inset:0;z-index:-2;background:radial-gradient(900px 600px at 15% 10%,rgba(212,175,55,.28),transparent 60%),radial-gradient(800px 600px at 85% 20%,rgba(103,232,249,.22),transparent 60%),radial-gradient(900px 700px at 50% 95%,rgba(167,139,250,.24),transparent 60%),linear-gradient(160deg,#05070f,#0a1024 55%,#05070f)}
+.orb{position:fixed;border-radius:50%;filter:blur(60px);z-index:-1;opacity:.55;animation:float 12s ease-in-out infinite}
+.orb.a{width:340px;height:340px;background:#d4af37;top:-80px;left:-60px}
+.orb.b{width:300px;height:300px;background:#0891b2;top:35%;right:-90px;animation-delay:-4s}
+.orb.c{width:280px;height:280px;background:#7c3aed;bottom:-90px;left:30%;animation-delay:-8s}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-36px)}}
+nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);width:min(1120px,94%);z-index:50;display:flex;justify-content:space-between;align-items:center;padding:12px 20px;border-radius:20px;background:rgba(10,14,28,.55);backdrop-filter:blur(18px);border:1px solid var(--border)}
+.logo{font-family:'Space Grotesk';font-weight:700;letter-spacing:.14em}.logo b{color:var(--gold)}
+nav a{color:#dbe4f5;text-decoration:none;font-size:.9rem;margin-left:20px}
+nav a:hover{color:var(--gold2)}
+@media(max-width:700px){nav .links{display:none}}
+.wrap{width:min(1120px,94%);margin:0 auto}
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:130px 0 70px}
+.badge{padding:8px 18px;border-radius:999px;background:var(--glass);border:1px solid var(--border);backdrop-filter:blur(12px);font-size:.82rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold2)}
+h1{font-family:'Playfair Display',serif;font-size:clamp(2.6rem,7.5vw,5.2rem);line-height:1.05;margin:26px 0 14px}
+h1 .grad{background:linear-gradient(90deg,var(--gold),var(--gold2),var(--cyan),var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
+.role{font-family:'Space Grotesk';font-size:clamp(1rem,2.6vw,1.35rem);color:#c7d2e8;letter-spacing:.06em}
+.hero p{max-width:680px;color:#aebbd4;margin:20px auto 34px;line-height:1.75;font-weight:300}
+.btns{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+.btn{padding:15px 30px;border-radius:999px;text-decoration:none;font-weight:600;transition:.3s}
+.btn.gold{background:linear-gradient(135deg,var(--gold),#b8912a);color:#141005;box-shadow:0 10px 34px rgba(212,175,55,.4)}
+.btn.glass{background:var(--glass);border:1px solid var(--border);color:#fff;backdrop-filter:blur(12px)}
+.btn:hover{transform:translateY(-3px)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px;margin-top:56px;width:100%}
+.stat,.card{background:var(--glass);border:1px solid var(--border);border-radius:22px;backdrop-filter:blur(18px);padding:26px;box-shadow:0 18px 50px rgba(0,0,0,.35)}
+.stat b{font-family:'Space Grotesk';font-size:1.9rem;color:var(--gold2);display:block}
+.stat span{color:#aebbd4;font-size:.88rem}
+section{padding:80px 0}
+h2{font-family:'Playfair Display',serif;font-size:clamp(2rem,4.5vw,3rem);margin-bottom:12px}
+.sub{color:#aebbd4;max-width:640px;line-height:1.7;margin-bottom:38px;font-weight:300}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.card{transition:.35s}.card:hover{transform:translateY(-6px);border-color:rgba(212,175,55,.55)}
+.card .ic{font-size:1.9rem;margin-bottom:14px}
+.card h3{font-family:'Space Grotesk';margin-bottom:10px}
+.card p{color:#aebbd4;line-height:1.65;font-size:.95rem;font-weight:300}
+.card a{color:var(--gold2);text-decoration:none;font-weight:600;display:inline-block;margin-top:16px}
+.tags{display:flex;flex-wrap:wrap;gap:10px}
+.tag{padding:10px 18px;border-radius:999px;background:var(--glass);border:1px solid var(--border);backdrop-filter:blur(10px);font-size:.9rem}
+.tag:hover{border-color:var(--gold);color:var(--gold2)}
+.about{display:grid;grid-template-columns:1.3fr 1fr;gap:18px}
+@media(max-width:800px){.about{grid-template-columns:1fr}}
+.about p{color:#c7d2e8;line-height:1.85;font-weight:300;margin-bottom:14px}
+.about li{list-style:none;padding:11px 0;border-bottom:1px solid rgba(255,255,255,.09);color:#c7d2e8}
+.about li b{color:var(--gold2)}
+form{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:700px){form{grid-template-columns:1fr}}
+input,select,textarea{width:100%;padding:15px 18px;border-radius:16px;background:rgba(255,255,255,.06);border:1px solid var(--border);color:#fff;font-family:'Inter';backdrop-filter:blur(10px)}
+select option{color:#111}
+textarea{grid-column:1/-1;min-height:120px;resize:vertical}
+.full{grid-column:1/-1}
+button.btn{border:none;cursor:pointer;font-size:1rem;width:100%}
+footer{text-align:center;padding:44px 0 110px;color:#8fa0bd;font-weight:300}
+.wa{position:fixed;right:20px;bottom:20px;z-index:60;width:62px;height:62px;border-radius:50%;background:#25d366;display:flex;align-items:center;justify-content:center;box-shadow:0 12px 34px rgba(37,211,102,.5);animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(37,211,102,.5)}70%{box-shadow:0 0 0 18px rgba(37,211,102,0)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}}
+.reveal{opacity:0;transform:translateY(28px);transition:.8s}.reveal.on{opacity:1;transform:none}
+</style>
+</head>
+<body>
+<div class="bg"></div><div class="orb a"></div><div class="orb b"></div><div class="orb c"></div>
+<nav><div class="logo">REHAN <b>TECH</b></div><div class="links"><a href="#about">About</a><a href="#services">Services</a><a href="#projects">Projects</a><a href="#channels">Channels</a><a href="#contact">Contact</a></div></nav>
+
+<header class="hero wrap">
+<div class="badge">✦ Khanpur, Pakistan · Available Worldwide</div>
+<h1>Muhammad<br><span class="grad">Rehan Tariq</span></h1>
+<div class="role">Website Developer &nbsp;|&nbsp; Designer &nbsp;|&nbsp; Automation Expert</div>
+<p>I build premium glassy websites, smart automations and AI-powered digital products that help brands look world-class and grow faster.</p>
+<div class="btns"><a class="btn gold" href="#contact">Start a Project →</a><a class="btn glass" href="#projects">View Live Work</a></div>
+<div class="stats">
+<div class="stat"><b>10+</b><span>Live websites &amp; tools</span></div>
+<div class="stat"><b>2</b><span>YouTube channels running</span></div>
+<div class="stat"><b>3</b><span>Languages — Urdu, English, Punjabi</span></div>
+<div class="stat"><b>24/7</b><span>Automation mindset</span></div>
+</div>
+</header>
+
+<section id="about" class="wrap reveal"><h2>About Me</h2><p class="sub">Programmer, web designer and automation builder — turning ideas into live products.</p>
+<div class="about">
+<div class="card"><p>Assalam-o-Alaikum! I'm <b>Muhammad Rehan Tariq</b>, founder of <b>REHAN TECH</b>, based in Khanpur, Punjab, Pakistan. I design and develop modern, responsive websites with clean UI, build business automations, and create AI-powered content systems.</p><p>My work spans full-stack web development, UI design, photo &amp; video editing, script writing, trading tools and office/IT services — with a simple rule: finished, verified, live results.</p><p>Education: Intermediate in Computer Science (ICS), Superior College Khanpur. I communicate in Urdu, English and Punjabi, and work with clients remotely worldwide.</p></div>
+<div class="card"><ul>
+<li><b>Brand</b> — REHAN TECH</li>
+<li><b>Location</b> — Khanpur, Punjab, Pakistan</li>
+<li><b>Focus</b> — Web, Design, Automation, AI</li>
+<li><b>Also</b> — Truck Dispatching · Trading · Video Editing</li>
+<li><b>Email</b> — mailtorehan3310@gmail.com</li>
+<li><b>WhatsApp</b> — +92 340-7560964</li>
+</ul></div></div></section>
+
+<section id="services" class="wrap reveal"><h2>Services</h2><p class="sub">Everything your business needs to look premium and run on autopilot.</p>
+<div class="grid">
+<div class="card"><div class="ic">💎</div><h3>Premium Websites</h3><p>Glassy, aesthetic, fast websites for businesses, restaurants, gyms and personal brands — designed to impress and convert.</p></div>
+<div class="card"><div class="ic">🎨</div><h3>UI / Web Design</h3><p>Modern layouts, beautiful fonts and smooth animations with a VIP feel on every screen.</p></div>
+<div class="card"><div class="ic">🤖</div><h3>Automation &amp; AI</h3><p>WhatsApp replies, forms, Zapier workflows and AI tools that save hours every single day.</p></div>
+<div class="card"><div class="ic">🛠️</div><h3>Web Tools &amp; Dashboards</h3><p>Custom online tools, calculators, menus, admin panels and data dashboards.</p></div>
+<div class="card"><div class="ic">🎬</div><h3>Video &amp; Content Systems</h3><p>YouTube channel production systems — scripts, thumbnails, editing and daily upload pipelines.</p></div>
+<div class="card"><div class="ic">🚚</div><h3>Truck Dispatching &amp; Office IT</h3><p>US truck dispatching support, data entry, Google Workspace and office management services.</p></div>
+</div></section>
+
+<section class="wrap reveal"><h2>Skills</h2><p class="sub">Tools and technologies I build with every day.</p>
+<div class="tags">
+<span class="tag">JavaScript</span><span class="tag">Python</span><span class="tag">PHP</span><span class="tag">HTML / CSS</span><span class="tag">Full-Stack Development</span><span class="tag">Web Design</span><span class="tag">Zapier</span><span class="tag">AI Tools</span><span class="tag">Automation</span><span class="tag">Photo Editing</span><span class="tag">Video Editing</span><span class="tag">Script Writing</span><span class="tag">Trading</span><span class="tag">MS Office</span><span class="tag">Google Workspace</span><span class="tag">Data Entry</span><span class="tag">Truck Dispatching</span><span class="tag">Basic Networking</span>
+</div></section>
+
+<section id="projects" class="wrap reveal"><h2>Live Projects</h2><p class="sub">Real products, live on the internet right now. Click and see.</p>
+<div class="grid">
+<div class="card"><div class="ic">🧰</div><h3>OmniToolBox</h3><p>A premium all-in-one online tools platform with dozens of real working tools.</p><a href="https://omnitoolbox-zeta.vercel.app" target="_blank" rel="noopener">Visit Live →</a></div>
+<div class="card"><div class="ic">🍔</div><h3>Foodies Café Menu</h3><p>Digital restaurant menu website for Khanpur &amp; Rahim Yar Khan branches.</p><a href="https://rehan33102.github.io/foodies-cafe-menu/" target="_blank" rel="noopener">Visit Live →</a></div>
+<div class="card"><div class="ic">🏋️</div><h3>Danish Fitness</h3><p>Gym website with plans and membership system, plus WhatsApp automation workflow.</p><a href="https://rehan33102.github.io/danish-fitness/" target="_blank" rel="noopener">Visit Live →</a></div>
+<div class="card"><div class="ic">📈</div><h3>RehanGrid</h3><p>Live crypto market dashboard with real-time Binance data.</p><a href="https://rehan33102.github.io/rehan-grid/" target="_blank" rel="noopener">Visit Live →</a></div>
+</div></section>
+
+<section id="channels" class="wrap reveal"><h2>YouTube Channels</h2><p class="sub">Daily documentary and story content, produced with AI systems.</p>
+<div class="grid">
+<div class="card"><div class="ic">🕵️</div><h3>Cold File</h3><p>English investigation &amp; FBI case-files documentaries — how they caught him.</p><a href="https://www.youtube.com/@ColdFileDossiers" target="_blank" rel="noopener">Watch Channel →</a></div>
+<div class="card"><div class="ic">🏍️</div><h3>Geschichten aus Stahl</h3><p>German biker story channel with daily long videos and Shorts.</p><a href="https://www.youtube.com/@Geschichten-aus-Stahl" target="_blank" rel="noopener">Watch Channel →</a></div>
+</div></section>
+
+<section id="contact" class="wrap reveal"><h2>Start Your Project</h2><p class="sub">Fill this quick performa — it automatically prepares your WhatsApp message and opens my chat. No waiting, fully automated.</p>
+<div class="card">
+<form id="performa">
+<input id="name" placeholder="Your name *" required>
+<input id="city" placeholder="Your city / country">
+<select id="service"><option>Premium Website</option><option>Web Design / Redesign</option><option>Automation / WhatsApp System</option><option>AI Solution</option><option>Video / YouTube System</option><option>Truck Dispatching</option><option>Other</option></select>
+<select id="budget"><option>Budget: To discuss</option><option>Budget: Under Rs. 25,000</option><option>Budget: Rs. 25,000 – 75,000</option><option>Budget: Rs. 75,000 – 150,000</option><option>Budget: Rs. 150,000+</option><option>Budget: In USD / International</option></select>
+<textarea id="msg" placeholder="Tell me about your project..."></textarea>
+<button class="btn gold full" type="submit">Send on WhatsApp →</button>
+</form></div></section>
+
+<footer>© 2027 REHAN TECH · Muhammad Rehan Tariq · Khanpur, Pakistan<br>mailtorehan3310@gmail.com · WhatsApp +92 340-7560964</footer>
+
+<a class="wa" id="waFloat" href="#" target="_blank" rel="noopener" aria-label="WhatsApp">
+<svg width="32" height="32" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3z"/></svg></a>
+
+<script>
+const WA='923407560964';
+function performa(name,city,service,budget,msg){
+return `Assalam-o-Alaikum Rehan Bhai! 👋\n\n*NEW PROJECT PERFORMA — REHAN TECH*\n━━━━━━━━━━━━━━\n👤 Name: ${name||'-'}\n📍 City: ${city||'-'}\n🛠️ Service Needed: ${service}\n💰 ${budget}\n📝 Project Details: ${msg||'-'}\n━━━━━━━━━━━━━━\nPlease share price & timeline. Shukriya!`;
+}
+document.getElementById('waFloat').href='https://wa.me/'+WA+'?text='+encodeURIComponent(performa('','','Premium Website','Budget: To discuss','I want a website like your portfolio.'));
+document.getElementById('performa').addEventListener('submit',e=>{
+e.preventDefault();
+const t=performa(nameEl.value,cityEl.value,serviceEl.value,budgetEl.value,msgEl.value);
+window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(t),'_blank');
+});
+const nameEl=document.getElementById('name'),cityEl=document.getElementById('city'),serviceEl=document.getElementById('service'),budgetEl=document.getElementById('budget'),msgEl=document.getElementById('msg');
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('on')}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
