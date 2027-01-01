@@ -360,6 +360,36 @@ footer small{color:var(--muted);font-weight:300}
   section.block{padding:72px 0}
 }
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+/* === Starting portrait + responsive hardening + extras === */
+html,body{max-width:100%;overflow-x:hidden}
+.wrap{width:min(1320px,100%);max-width:1320px;margin-inline:auto;padding-inline:clamp(16px,4vw,40px)}
+img,svg,video{max-width:100%;height:auto}
+.hero-visual{padding-top:20px}
+.circle-wrap{width:min(420px,86vw);margin-inline:auto}
+.accent-circle{box-shadow:0 30px 70px rgba(41,180,140,.35)}
+.portrait{inset:4.5%;left:4.5%;bottom:auto;transform:none;width:91%;height:91%;object-fit:cover;object-position:center 22%;border-radius:50%;clip-path:none;-webkit-mask-image:none;mask-image:none;border:6px solid var(--card);box-shadow:0 24px 50px rgba(20,40,35,.25);animation:portraitPop 1s .55s both,gentleFloat2 5s 1.8s ease-in-out infinite}
+@keyframes portraitPop{from{opacity:0;transform:scale(.86) translateY(24px)}to{opacity:1;transform:scale(1) translateY(0)}}
+@keyframes gentleFloat2{0%,100%{margin-top:0}50%{margin-top:-8px}}
+.avail-badge{display:inline-flex;align-items:center;gap:9px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-family:'Jost',sans-serif;font-weight:600;font-size:13px;letter-spacing:1px;text-transform:uppercase;margin-bottom:18px;animation:riseIn .8s .05s both}
+.avail-badge i{width:10px;height:10px;border-radius:50%;background:#25d366;box-shadow:0 0 0 0 rgba(37,211,102,.55);animation:pulseDot 1.8s infinite}
+@keyframes pulseDot{70%{box-shadow:0 0 0 10px rgba(37,211,102,0)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}}
+.process-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:30px 24px;transition:.35s;position:relative;overflow:hidden}
+.step:hover{transform:translateY(-8px);box-shadow:var(--shadow);border-color:rgba(41,180,140,.5)}
+.step .n{font-family:'Jost',sans-serif;font-size:52px;font-weight:800;color:transparent;-webkit-text-stroke:1.5px var(--accent);line-height:1}
+.step h3{margin:14px 0 8px;font-size:21px}.step p{color:var(--muted);font-size:15px;font-weight:300}
+.why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.faq-wrap{max-width:860px;margin:0 auto}
+#toTop{position:fixed;left:18px;bottom:18px;z-index:119;width:50px;height:50px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font-size:20px;box-shadow:var(--shadow);opacity:0;visibility:hidden;transform:translateY(12px);transition:.35s}
+#toTop.show{opacity:1;visibility:visible;transform:none}
+#toTop:hover{background:var(--accent);color:#fff}
+.hero h1{font-size:clamp(44px,8vw,96px)}
+.sec-title{font-size:clamp(34px,6vw,68px)}
+@media(min-width:1800px){.wrap{max-width:1400px}body{font-size:17px}.hero h1{font-size:104px}}
+@media(max-width:980px){.process-grid{grid-template-columns:1fr 1fr}.why-grid{grid-template-columns:1fr 1fr}.hero-visual{padding-top:34px}}
+@media(max-width:640px){.process-grid,.why-grid{grid-template-columns:1fr}.circle-wrap{width:min(320px,84vw)}.pill-1{left:0}.pill-2{right:0}.hero{padding-top:96px}}
+@media(max-width:360px){.pill{font-size:10.5px;padding:6px 9px}.btn{padding:13px 22px}}
 </style>
 </head>
 <body>
@@ -398,6 +428,7 @@ footer small{color:var(--muted);font-weight:300}
   <div class="watermark" data-parallax="0.12">Web Developer</div>
   <div class="wrap hero-grid">
     <div class="reveal in">
+      <div class="avail-badge"><i></i> Available for new projects</div>
       <div class="eyebrow">Hello, my name is</div>
       <h1><span class="fill">Muhammad</span><br><span class="stroke">Rehan Tariq</span></h1>
       <div class="role">I am Web Developer</div>
@@ -424,7 +455,7 @@ footer small{color:var(--muted);font-weight:300}
         <div class="ring"></div>
         <div class="accent-circle"></div>
         <div class="dotgrid dotgrid-tl"></div><div class="dotgrid dotgrid-br"></div>
-        <img class="portrait" src="assets/rehan-cutout.png" alt="Muhammad Rehan Tariq">
+        <img class="portrait" src="assets/rehan.jpg" alt="Muhammad Rehan Tariq">
         <div class="pill pill-1"><b>20+</b> Projects</div>
         <div class="pill pill-2"><b>100%</b> Client Focus</div>
         <div class="pill pill-3">⚡ Fast Delivery</div>
@@ -697,6 +728,39 @@ footer small{color:var(--muted);font-weight:300}
   </div>
 </section>
 
+
+<!-- PROCESS + WHY + FAQ -->
+<section class="block" id="process">
+  <div class="hairline"></div><div class="side-label">How I Work</div>
+  <div class="wrap">
+    <div class="sec-head reveal"><div class="eyebrow">— simple process</div><h2 class="sec-title">How It <span class="solid">Works</span></h2><p class="sec-sub">From first message to live website — clear steps, no confusion.</p></div>
+    <div class="process-grid">
+      <div class="step reveal"><div class="n">01</div><h3>Message</h3><p>Fill the form below — your details reach my WhatsApp in a ready format.</p></div>
+      <div class="step reveal"><div class="n">02</div><h3>Plan &amp; Quote</h3><p>We agree design, pages and a fixed price before any work starts.</p></div>
+      <div class="step reveal"><div class="n">03</div><h3>Build</h3><p>I design and build your site, sharing progress for your feedback.</p></div>
+      <div class="step reveal"><div class="n">04</div><h3>Launch &amp; Support</h3><p>Site goes live, I hand over everything and stay available for updates.</p></div>
+    </div>
+    <div class="sec-head reveal" style="margin-top:90px"><div class="eyebrow">— why choose me</div><h2 class="sec-title">Why <span class="solid">REHAN TECH</span></h2></div>
+    <div class="why-grid">
+      <article class="card reveal"><div class="num">✓</div><h3>Premium Design</h3><p>Clean, modern layouts that make a small business look established and trustworthy.</p></article>
+      <article class="card reveal"><div class="num">⚡</div><h3>Fast &amp; Honest</h3><p>Clear timelines, fixed quotes and replies within hours — no disappearing, no surprises.</p></article>
+      <article class="card reveal"><div class="num">∞</div><h3>Automation Built In</h3><p>WhatsApp forms, reminders and AI features included, so your site works while you sleep.</p></article>
+    </div>
+  </div>
+</section>
+<section class="block alt" id="faq">
+  <div class="hairline"></div><div class="side-label">Questions</div>
+  <div class="wrap">
+    <div class="sec-head reveal"><div class="eyebrow">— common questions</div><h2 class="sec-title">F<span class="solid">AQ</span></h2></div>
+    <div class="faq-wrap reveal">
+      <div class="acc open"><button class="acc-head"><span><span class="t">How long does a website take?</span></span><span class="plus">+</span></button><div class="acc-body"><p>Starter sites usually 3–5 days, business sites 1–2 weeks depending on pages and content.</p></div></div>
+      <div class="acc"><button class="acc-head"><span><span class="t">Do you provide domain and hosting?</span></span><span class="plus">+</span></button><div class="acc-body"><p>Yes — I set everything up for you. Free subdomain options are available, and a custom domain can be attached whenever you are ready.</p></div></div>
+      <div class="acc"><button class="acc-head"><span><span class="t">Can customers contact me on WhatsApp from the site?</span></span><span class="plus">+</span></button><div class="acc-body"><p>Absolutely. Every site includes a WhatsApp button and a smart form that sends you the customer's details in a clean format.</p></div></div>
+      <div class="acc"><button class="acc-head"><span><span class="t">What do you need from me to start?</span></span><span class="plus">+</span></button><div class="acc-body"><p>Just your business name, services, prices and any photos or logo you have. I handle the rest.</p></div></div>
+    </div>
+  </div>
+</section>
+
 <!-- CONTACT -->
 <section class="block alt" id="contact">
   <div class="hairline"></div><div class="side-label">Get in Touch</div>
@@ -744,7 +808,7 @@ footer small{color:var(--muted);font-weight:300}
     <div class="foot-links">
       <a href="#home">Home</a><a href="#services">Services</a><a href="#skills">Skills</a>
       <a href="#portfolio">Portfolio</a><a href="#resume">Resume</a><a href="#pricing">Pricing</a>
-      <a href="#blog">Blog</a><a href="#contact">Contact</a>
+      <a href="#blog">Blog</a><a href="#process">Process</a><a href="#faq">FAQ</a><a href="#contact">Contact</a>
     </div>
     <small>© <span id="year"></span> REHAN TECH · Muhammad Rehan Tariq · Khanpur, Pakistan. Built with care.</small>
   </div>
@@ -946,5 +1010,7 @@ document.getElementById('performa').addEventListener('submit',function(e){
 
 document.getElementById('year').textContent=new Date().getFullYear();
 </script>
+<button id="toTop" aria-label="Back to top">↑</button>
+<script>var tt=document.getElementById("toTop");window.addEventListener("scroll",function(){tt.classList.toggle("show",window.scrollY>700)},{passive:true});tt.addEventListener("click",function(){window.scrollTo({top:0,behavior:"smooth"})});document.querySelectorAll("#faq .acc").forEach(function(acc){var head=acc.querySelector(".acc-head"),body=acc.querySelector(".acc-body");function setH(){body.style.maxHeight=acc.classList.contains("open")?body.scrollHeight+"px":"0px"}setH();head.addEventListener("click",function(){acc.classList.toggle("open");setH()})});</script>
 </body>
 </html>
