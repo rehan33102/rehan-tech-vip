@@ -252,6 +252,44 @@ footer small{color:var(--muted);font-weight:300}
   .hero{padding-top:110px}
   .scroll-hint{display:none}
 }
+
+/* Upgrade: carousel, filters, images, performa preview */
+.cv-row{display:flex;align-items:center;gap:0;flex-wrap:wrap}
+.cv-row .hair{width:64px;height:1px;background:var(--ink);opacity:.55}
+.my-skills-link{font-family:'Jost',sans-serif;font-weight:600;letter-spacing:2px;text-transform:uppercase;font-size:14px;padding:12px 6px;transition:.3s}
+.my-skills-link:hover{color:var(--accent);letter-spacing:3px}
+.stats-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;max-width:980px;margin:70px auto 0;text-align:center}
+.stat b{font-family:'Jost',sans-serif;font-size:clamp(34px,5vw,52px);color:var(--accent);display:block;line-height:1}
+.stat span{font-family:'Caveat',cursive;font-size:24px;color:var(--muted)}
+.carousel{overflow:hidden;position:relative}
+.car-track{display:flex;gap:24px;transition:transform .65s cubic-bezier(.22,1,.36,1)}
+.car-track>*{flex:0 0 calc((100% - 48px)/3)}
+.car-ui{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:34px}
+.car-btn{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font-size:20px;transition:.3s}
+.car-btn:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
+.dots{display:flex;gap:9px}
+.dot{width:11px;height:11px;border-radius:50%;border:2px solid var(--accent);background:transparent;cursor:pointer;padding:0;transition:.3s}
+.dot.on{background:var(--accent);transform:scale(1.25)}
+@media(max-width:980px){.car-track>*{flex-basis:calc((100% - 24px)/2)}.stats-strip{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.car-track>*{flex-basis:100%}.cv-row .hair{width:34px}}
+.card .svc-img{width:74px;height:74px;border-radius:20px;margin:18px 0;transition:.4s}
+.card:hover .svc-img{transform:rotate(-6deg) scale(1.08)}
+.skill-name{display:flex;align-items:center;gap:12px}
+.skill-name img{width:38px;height:38px;border-radius:10px}
+.filters{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:42px}
+.filter-btn{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:10px 24px;border-radius:999px;font-family:'Jost',sans-serif;font-weight:600;letter-spacing:1px;text-transform:uppercase;font-size:13px;cursor:pointer;transition:.3s}
+.filter-btn:hover,.filter-btn.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.work-card{transition:opacity .4s,transform .4s}
+.work-card.hide{display:none}
+.work-thumb img,.blog-top img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .7s}
+.work-card:hover .work-thumb img,.blog-card:hover .blog-top img{transform:scale(1.07)}
+.performa-preview{margin-top:26px;background:var(--card);border:1px dashed rgba(41,180,140,.6);border-radius:16px;padding:20px 22px;white-space:pre-wrap;font-size:14.5px;color:var(--muted);min-height:150px}
+.performa-preview b{font-family:'Caveat',cursive;font-size:25px;color:var(--accent);display:block;margin-bottom:6px}
+[data-parallax]{will-change:transform}
+.marquee{overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:16px 0;background:var(--bg2)}
+.marquee-in{display:flex;gap:44px;white-space:nowrap;font-family:'Jost',sans-serif;font-weight:700;letter-spacing:3px;text-transform:uppercase;font-size:15px;animation:mq 26s linear infinite;width:max-content}
+.marquee-in span i{color:var(--accent);font-style:normal}
+@keyframes mq{to{transform:translateX(-50%)}}
 </style>
 </head>
 <body>
@@ -287,14 +325,19 @@ footer small{color:var(--muted);font-weight:300}
 
 <!-- HERO -->
 <section class="hero" id="home">
-  <div class="watermark">Web Developer</div>
+  <div class="watermark" data-parallax="0.12">Web Developer</div>
   <div class="wrap hero-grid">
     <div class="reveal in">
       <div class="eyebrow">Hello, my name is</div>
       <h1><span class="fill">Muhammad</span><br><span class="stroke">Rehan Tariq</span></h1>
       <div class="role">I am Web Developer</div>
       <p class="lead">I build premium websites, clean design and smart automation for businesses — from Khanpur, Pakistan, for clients everywhere. Fast delivery, honest communication, and work that actually brings customers.</p>
-      <div class="btns">
+      <div class="cv-row">
+        <a class="btn btn-ghost" href="assets/Rehan-Tariq-CV.pdf" download="Rehan-Tariq-CV.pdf">⬇ Download CV</a>
+        <span class="hair"></span>
+        <a class="my-skills-link" href="#skills">My Skills</a>
+      </div>
+      <div class="btns" style="margin-top:18px">
         <a class="btn btn-solid" href="#contact">Hire Me →</a>
         <a class="btn btn-ghost" href="#portfolio">My Work</a>
       </div>
@@ -306,7 +349,7 @@ footer small{color:var(--muted);font-weight:300}
       </div>
     </div>
     <div class="hero-visual reveal in">
-      <div class="circle-wrap">
+      <div class="circle-wrap" data-parallax="-0.05">
         <div class="ring2"></div>
         <div class="ring"></div>
         <div class="accent-circle"></div>
@@ -320,6 +363,8 @@ footer small{color:var(--muted);font-weight:300}
   <div class="scroll-hint">scroll down ↓</div>
 </section>
 
+<div class="marquee" aria-hidden="true"><div class="marquee-in" id="marqueeIn"></div></div>
+
 <!-- SERVICES -->
 <section class="block" id="services">
   <div class="hairline"></div><div class="side-label">What I Do</div>
@@ -329,13 +374,19 @@ footer small{color:var(--muted);font-weight:300}
       <h2 class="sec-title">My <span class="solid">Services</span></h2>
       <p class="sec-sub">One person, complete digital setup — website, design, automation and AI, handled end to end.</p>
     </div>
-    <div class="grid3">
-      <article class="card reveal"><div class="num">01</div><div class="ico">💻</div><h3>Web Development</h3><p>Fast, responsive business websites built with clean code — landing pages to full multi-page sites that load quick and convert visitors into customers.</p></article>
-      <article class="card reveal"><div class="num">02</div><div class="ico">🎨</div><h3>Web Design</h3><p>Premium, modern design with a proper layout system — colours, typography and spacing that make your brand look established and trustworthy.</p></article>
-      <article class="card reveal"><div class="num">03</div><div class="ico">⚙️</div><h3>Automation</h3><p>Zapier and workflow automation that removes manual work — forms to sheets, auto messages, reminders and reports running on their own.</p></article>
-      <article class="card reveal"><div class="num">04</div><div class="ico">🤖</div><h3>AI Solutions</h3><p>Practical AI for real business — chat helpers, content tools and smart features integrated into your website, not gimmicks.</p></article>
-      <article class="card reveal"><div class="num">05</div><div class="ico">🛒</div><h3>Business Websites</h3><p>Complete online presence for shops and services — menus, price lists, booking and WhatsApp ordering built into one clean site.</p></article>
-      <article class="card reveal"><div class="num">06</div><div class="ico">🚀</div><h3>Care &amp; Growth</h3><p>Hosting, updates, speed fixes and ongoing improvements after launch — so your site keeps getting better, not older.</p></article>
+    <div class="carousel" data-carousel><div class="car-track">
+      <article class="card reveal"><div class="num">01</div><img class="svc-img" src="assets/service-web.svg" alt="Web development icon"><h3>Web Development</h3><p>Fast, responsive business websites built with clean code — landing pages to full multi-page sites that load quick and convert visitors into customers.</p></article>
+      <article class="card reveal"><div class="num">02</div><img class="svc-img" src="assets/service-design.svg" alt="Web design icon"><h3>Web Design</h3><p>Premium, modern design with a proper layout system — colours, typography and spacing that make your brand look established and trustworthy.</p></article>
+      <article class="card reveal"><div class="num">03</div><img class="svc-img" src="assets/service-automation.svg" alt="Automation icon"><h3>Automation</h3><p>Zapier and workflow automation that removes manual work — forms to sheets, auto messages, reminders and reports running on their own.</p></article>
+      <article class="card reveal"><div class="num">04</div><img class="svc-img" src="assets/service-ai.svg" alt="AI icon"><h3>AI Solutions</h3><p>Practical AI for real business — chat helpers, content tools and smart features integrated into your website, not gimmicks.</p></article>
+      <article class="card reveal"><div class="num">05</div><img class="svc-img" src="assets/service-business.svg" alt="Business website icon"><h3>Business Websites</h3><p>Complete online presence for shops and services — menus, price lists, booking and WhatsApp ordering built into one clean site.</p></article>
+      <article class="card reveal"><div class="num">06</div><img class="svc-img" src="assets/service-care.svg" alt="Care and growth icon"><h3>Care &amp; Growth</h3><p>Hosting, updates, speed fixes and ongoing improvements after launch — so your site keeps getting better, not older.</p></article>
+    </div><div class="car-ui"><button class="car-btn" data-prev aria-label="Previous">←</button><div class="dots"></div><button class="car-btn" data-next aria-label="Next">→</button></div></div>
+    <div class="stats-strip reveal">
+      <div class="stat"><b><span class="count" data-count="20">0</span>+</b><span>projects delivered</span></div>
+      <div class="stat"><b><span class="count" data-count="6">0</span></b><span>core services</span></div>
+      <div class="stat"><b><span class="count" data-count="100">0</span>%</b><span>client focus</span></div>
+      <div class="stat"><b><span class="count" data-count="24">0</span>h</b><span>reply time</span></div>
     </div>
   </div>
 </section>
@@ -350,12 +401,12 @@ footer small{color:var(--muted);font-weight:300}
       <p class="sec-sub">The stack I use every day to ship websites, tools and automations.</p>
     </div>
     <div class="skills-grid reveal" id="skillsGrid">
-      <div class="skill"><div class="skill-top"><span>JavaScript</span><span class="pct" data-pct="92">0%</span></div><div class="track"><div class="fillbar" data-w="92"></div></div></div>
-      <div class="skill"><div class="skill-top"><span>HTML / CSS</span><span class="pct" data-pct="95">0%</span></div><div class="track"><div class="fillbar" data-w="95"></div></div></div>
-      <div class="skill"><div class="skill-top"><span>Python</span><span class="pct" data-pct="85">0%</span></div><div class="track"><div class="fillbar" data-w="85"></div></div></div>
-      <div class="skill"><div class="skill-top"><span>PHP</span><span class="pct" data-pct="80">0%</span></div><div class="track"><div class="fillbar" data-w="80"></div></div></div>
-      <div class="skill"><div class="skill-top"><span>Automation / Zapier</span><span class="pct" data-pct="90">0%</span></div><div class="track"><div class="fillbar" data-w="90"></div></div></div>
-      <div class="skill"><div class="skill-top"><span>AI Tools &amp; Integration</span><span class="pct" data-pct="93">0%</span></div><div class="track"><div class="fillbar" data-w="93"></div></div></div>
+      <div class="skill"><div class="skill-top"><span class="skill-name"><img src="assets/skill-js.svg" alt="JavaScript icon">JavaScript</span><span class="pct" data-pct="92">0%</span></div><div class="track"><div class="fillbar" data-w="92"></div></div></div>
+      <div class="skill"><div class="skill-top"><span class="skill-name"><img src="assets/skill-html.svg" alt="HTML / CSS icon">HTML / CSS</span><span class="pct" data-pct="95">0%</span></div><div class="track"><div class="fillbar" data-w="95"></div></div></div>
+      <div class="skill"><div class="skill-top"><span class="skill-name"><img src="assets/skill-python.svg" alt="Python icon">Python</span><span class="pct" data-pct="85">0%</span></div><div class="track"><div class="fillbar" data-w="85"></div></div></div>
+      <div class="skill"><div class="skill-top"><span class="skill-name"><img src="assets/skill-php.svg" alt="PHP icon">PHP</span><span class="pct" data-pct="80">0%</span></div><div class="track"><div class="fillbar" data-w="80"></div></div></div>
+      <div class="skill"><div class="skill-top"><span class="skill-name"><img src="assets/skill-zapier.svg" alt="Automation / Zapier icon">Automation / Zapier</span><span class="pct" data-pct="90">0%</span></div><div class="track"><div class="fillbar" data-w="90"></div></div></div>
+      <div class="skill"><div class="skill-top"><span class="skill-name"><img src="assets/skill-ai.svg" alt="AI Tools &amp; Integration icon">AI Tools &amp; Integration</span><span class="pct" data-pct="93">0%</span></div><div class="track"><div class="fillbar" data-w="93"></div></div></div>
     </div>
     <div class="tags reveal">
       <span class="tag">Responsive Design</span><span class="tag">UI / UX</span><span class="tag">REST APIs</span>
@@ -374,9 +425,15 @@ footer small{color:var(--muted);font-weight:300}
       <h2 class="sec-title">My <span class="solid">Portfolio</span></h2>
       <p class="sec-sub">Live work you can open right now — built, deployed and maintained by me.</p>
     </div>
-    <div class="grid3">
-      <article class="card work-card reveal">
-        <div class="work-thumb t1"><span class="script">OmniToolBox</span></div>
+    <div class="filters reveal">
+      <button class="filter-btn on" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="webapp">Web Apps</button>
+      <button class="filter-btn" data-filter="data">Live Data</button>
+      <button class="filter-btn" data-filter="brand">Brand</button>
+    </div>
+    <div class="grid3" id="workGrid">
+      <article class="card work-card reveal" data-cat="webapp">
+        <div class="work-thumb t1"><img src="assets/work-omnitoolbox.svg" alt="OmniToolBox tools platform preview"></div>
         <div class="work-body">
           <span class="cat">Web App · Tools Platform</span>
           <h3>OmniToolBox</h3>
@@ -384,8 +441,8 @@ footer small{color:var(--muted);font-weight:300}
           <a class="work-link" href="https://omnitoolbox-zeta.vercel.app" target="_blank" rel="noopener">Visit Live Site →</a>
         </div>
       </article>
-      <article class="card work-card reveal">
-        <div class="work-thumb t2"><span class="script">RehanGrid</span></div>
+      <article class="card work-card reveal" data-cat="webapp data">
+        <div class="work-thumb t2"><img src="assets/work-rehangrid.svg" alt="RehanGrid live data dashboard preview"></div>
         <div class="work-body">
           <span class="cat">Web App · Live Data</span>
           <h3>RehanGrid</h3>
@@ -393,8 +450,8 @@ footer small{color:var(--muted);font-weight:300}
           <a class="work-link" href="https://rehan33102.github.io/rehan-grid/" target="_blank" rel="noopener">Visit Live Site →</a>
         </div>
       </article>
-      <article class="card work-card reveal">
-        <div class="work-thumb t3"><span class="script">REHAN TECH</span></div>
+      <article class="card work-card reveal" data-cat="brand">
+        <div class="work-thumb t3"><img src="assets/work-rehantech.svg" alt="REHAN TECH brand preview"></div>
         <div class="work-body">
           <span class="cat">Brand · Services</span>
           <h3>REHAN TECH</h3>
@@ -458,7 +515,7 @@ footer small{color:var(--muted);font-weight:300}
       <div class="eyebrow">— what clients say</div>
       <h2 class="sec-title">Testi<span class="solid">monials</span></h2>
     </div>
-    <div class="grid3">
+    <div class="carousel" data-carousel><div class="car-track">
       <article class="card quote-card reveal">
         <div class="stars">★★★★★</div>
         <p>“Our website finally looks like the business we want to be. Clean, fast, and customers now message us directly from the site. Best investment we made this year.”</p>
@@ -474,7 +531,7 @@ footer small{color:var(--muted);font-weight:300}
         <p>“He automated our follow-ups and reporting, and it just runs. Clear communication, honest timelines, and the design quality is genuinely premium.”</p>
         <div class="quote-who"><div class="avatar">F</div><div><b>Startup Founder</b><span>Tech Startup</span></div></div>
       </article>
-    </div>
+    </div><div class="car-ui"><button class="car-btn" data-prev aria-label="Previous">←</button><div class="dots"></div><button class="car-btn" data-next aria-label="Next">→</button></div></div>
   </div>
 </section>
 
@@ -498,7 +555,7 @@ footer small{color:var(--muted);font-weight:300}
           <li>Contact form</li>
           <li>Delivery in 3–5 days</li>
         </ul>
-        <a class="btn btn-ghost" href="#contact">Choose Starter</a>
+        <a class="btn btn-ghost" href="#contact" data-plan="Starter">Choose Starter</a>
       </article>
       <article class="card price-card pop reveal">
         <div class="pop-badge">POPULAR</div>
@@ -511,7 +568,7 @@ footer small{color:var(--muted);font-weight:300}
           <li>Google Maps &amp; SEO basics</li>
           <li>1 month free support</li>
         </ul>
-        <a class="btn btn-solid" href="#contact">Choose Business</a>
+        <a class="btn btn-solid" href="#contact" data-plan="Business">Choose Business</a>
       </article>
       <article class="card price-card reveal">
         <div class="plan">Premium</div>
@@ -523,7 +580,7 @@ footer small{color:var(--muted);font-weight:300}
           <li>Speed &amp; SEO optimisation</li>
           <li>3 months priority support</li>
         </ul>
-        <a class="btn btn-ghost" href="#contact">Choose Premium</a>
+        <a class="btn btn-ghost" href="#contact" data-plan="Premium">Choose Premium</a>
       </article>
     </div>
   </div>
@@ -539,7 +596,7 @@ footer small{color:var(--muted);font-weight:300}
     </div>
     <div class="grid3">
       <article class="card blog-card reveal">
-        <div class="blog-top b1"><span class="script">Why your business needs a website</span></div>
+        <div class="blog-top b1"><img src="assets/blog-website.svg" alt="Why your business needs a website illustration"></div>
         <div class="blog-body">
           <span class="blog-meta">REHAN TECH · Business</span>
           <h3>Why Your Business Needs a Website in 2027</h3>
@@ -548,7 +605,7 @@ footer small{color:var(--muted);font-weight:300}
         </div>
       </article>
       <article class="card blog-card reveal">
-        <div class="blog-top b2"><span class="script">Automation that saves hours</span></div>
+        <div class="blog-top b2"><img src="assets/blog-automation.svg" alt="Business automation illustration"></div>
         <div class="blog-body">
           <span class="blog-meta">REHAN TECH · Automation</span>
           <h3>5 Automations Every Small Business Should Run</h3>
@@ -557,7 +614,7 @@ footer small{color:var(--muted);font-weight:300}
         </div>
       </article>
       <article class="card blog-card reveal">
-        <div class="blog-top b3"><span class="script">Design that builds trust</span></div>
+        <div class="blog-top b3"><img src="assets/blog-design.svg" alt="Design that builds trust illustration"></div>
         <div class="blog-body">
           <span class="blog-meta">REHAN TECH · Design</span>
           <h3>Design That Builds Trust Before You Say a Word</h3>
@@ -590,6 +647,7 @@ footer small{color:var(--muted);font-weight:300}
           <div class="field"><label for="f-name">Your name *</label><input id="f-name" type="text" placeholder="e.g. Ahmed Khan" required></div>
           <div class="field"><label for="f-city">Your city</label><input id="f-city" type="text" placeholder="e.g. Rahim Yar Khan"></div>
         </div>
+        <div class="field"><label for="f-email">Your email *</label><input id="f-email" type="email" placeholder="e.g. you@example.com" required></div>
         <div class="row">
           <div class="field"><label for="f-service">Service needed</label>
             <select id="f-service">
@@ -601,7 +659,8 @@ footer small{color:var(--muted);font-weight:300}
           <div class="field"><label for="f-budget">Budget (PKR)</label><input id="f-budget" type="text" placeholder="e.g. 35,000"></div>
         </div>
         <div class="field"><label for="f-msg">Tell me about your project</label><textarea id="f-msg" placeholder="What do you need? Any deadline?"></textarea></div>
-        <button class="btn btn-solid" type="submit">Send on WhatsApp →</button>
+        <div class="performa-preview" id="performaPreview"><b>Your WhatsApp performa — live preview</b><span id="previewText"></span></div>
+        <button class="btn btn-solid" type="submit" style="margin-top:24px">Send on WhatsApp →</button>
         <p class="form-note">No spam, no obligation — your details go straight to my WhatsApp as a ready-made performa.</p>
       </form>
     </div>
@@ -698,23 +757,117 @@ document.querySelectorAll('.acc').forEach(function(acc){
   });
 });
 
-// Contact performa -> WhatsApp
+// Marquee
+(function(){
+  var items=['Web Development','Web Design','Automation','AI Solutions','WhatsApp Integration','REHAN TECH'];
+  var html=items.concat(items).map(function(t){return '<span>'+t+' <i>✦</i></span>';}).join('');
+  document.getElementById('marqueeIn').innerHTML=html;
+})();
+
+// Parallax (scroll + mouse)
+(function(){
+  var els=document.querySelectorAll('[data-parallax]'),mx=0;
+  window.addEventListener('mousemove',function(e){mx=(e.clientX/window.innerWidth-.5)*14;});
+  function tick(){
+    els.forEach(function(el){
+      var f=parseFloat(el.getAttribute('data-parallax'));
+      var r=el.getBoundingClientRect();
+      var off=(r.top-window.innerHeight/2)*f*-0.35;
+      el.style.transform=(el.classList.contains('watermark')?'translateX(-50%) ':'')+'translateY('+off+'px) translateX('+(mx*f*2)+'px)';
+    });
+    requestAnimationFrame(tick);
+  }
+  tick();
+})();
+
+// Carousels with dots + autoplay
+document.querySelectorAll('[data-carousel]').forEach(function(car){
+  var track=car.querySelector('.car-track'),cards=track.children,dotsBox=car.querySelector('.dots'),idx=0,timer;
+  function perView(){return window.innerWidth<=640?1:(window.innerWidth<=980?2:3);}
+  function maxIdx(){return Math.max(0,cards.length-perView());}
+  function buildDots(){
+    dotsBox.innerHTML='';
+    for(var i=0;i<=maxIdx();i++){
+      (function(i){var d=document.createElement('button');d.className='dot'+(i===idx?' on':'');d.setAttribute('aria-label','Go to slide '+(i+1));
+      d.addEventListener('click',function(){go(i);restart();});dotsBox.appendChild(d);})(i);
+    }
+  }
+  function go(i){
+    idx=Math.max(0,Math.min(i,maxIdx()));
+    var w=cards[0].getBoundingClientRect().width+24;
+    track.style.transform='translateX('+(-idx*w)+'px)';
+    dotsBox.querySelectorAll('.dot').forEach(function(d,j){d.classList.toggle('on',j===idx);});
+  }
+  function restart(){clearInterval(timer);timer=setInterval(function(){go(idx>=maxIdx()?0:idx+1);},4200);}
+  car.querySelector('[data-prev]').addEventListener('click',function(){go(idx-1<0?maxIdx():idx-1);restart();});
+  car.querySelector('[data-next]').addEventListener('click',function(){go(idx+1>maxIdx()?0:idx+1);restart();});
+  window.addEventListener('resize',function(){buildDots();go(idx);});
+  buildDots();go(0);restart();
+});
+
+// Portfolio filters
+document.querySelectorAll('.filter-btn').forEach(function(btn){
+  btn.addEventListener('click',function(){
+    document.querySelectorAll('.filter-btn').forEach(function(b){b.classList.remove('on');});
+    btn.classList.add('on');
+    var f=btn.getAttribute('data-filter');
+    document.querySelectorAll('#workGrid .work-card').forEach(function(card){
+      var show=f==='all'||card.getAttribute('data-cat').split(' ').indexOf(f)>-1;
+      card.classList.toggle('hide',!show);
+      if(show){card.classList.add('in');}
+    });
+  });
+});
+
+// Counters
+(function(){
+  var done=false;
+  var cio=new IntersectionObserver(function(es){
+    es.forEach(function(en){
+      if(en.isIntersecting&&!done){done=true;
+        document.querySelectorAll('.count').forEach(function(el){
+          var target=parseInt(el.getAttribute('data-count'),10),cur=0;
+          var t=setInterval(function(){cur+=Math.max(1,Math.round(target/40));if(cur>=target){cur=target;clearInterval(t);}el.textContent=cur;},36);
+        });
+        cio.disconnect();
+      }
+    });
+  },{threshold:.35});
+  var strip=document.querySelector('.stats-strip');if(strip)cio.observe(strip);
+})();
+
+// Pricing -> prefill performa service
+document.querySelectorAll('[data-plan]').forEach(function(a){
+  a.addEventListener('click',function(){
+    var sel=document.getElementById('f-service'),plan=a.getAttribute('data-plan');
+    for(var i=0;i<sel.options.length;i++){if(sel.options[i].text.indexOf(plan+' Package')===0){sel.selectedIndex=i;break;}}
+    updatePreview();
+  });
+});
+
+// Contact performa -> WhatsApp (exact filled details, live preview)
+function performaText(){
+  var v=function(id){return document.getElementById(id).value.trim();};
+  return [
+    'Assalam-o-Alaikum Rehan bhai!',
+    '— REHAN TECH Website Performa —',
+    'Name: '+(v('f-name')||'-'),
+    'Email: '+(v('f-email')||'-'),
+    'City: '+(v('f-city')||'-'),
+    'Service Needed: '+document.getElementById('f-service').value,
+    'Budget (PKR): '+(v('f-budget')||'-'),
+    'Project Detail: '+(v('f-msg')||'-')
+  ].join('\n');
+}
+function updatePreview(){document.getElementById('previewText').textContent=performaText();}
+['f-name','f-email','f-city','f-service','f-budget','f-msg'].forEach(function(id){
+  document.getElementById(id).addEventListener('input',updatePreview);
+  document.getElementById(id).addEventListener('change',updatePreview);
+});
+updatePreview();
 document.getElementById('performa').addEventListener('submit',function(e){
   e.preventDefault();
-  var name=document.getElementById('f-name').value.trim();
-  var city=document.getElementById('f-city').value.trim();
-  var service=document.getElementById('f-service').value;
-  var budget=document.getElementById('f-budget').value.trim();
-  var msg=document.getElementById('f-msg').value.trim();
-  var lines=[
-    'Assalam-o-Alaikum Rehan bhai! Website performa:',
-    'Name: '+(name||'-'),
-    'City: '+(city||'-'),
-    'Service: '+service,
-    'Budget: '+(budget?('Rs. '+budget):'-'),
-    'Project detail: '+(msg||'-')
-  ];
-  window.open('https://wa.me/923407560964?text='+encodeURIComponent(lines.join('\n')),'_blank');
+  window.open('https://wa.me/923407560964?text='+encodeURIComponent(performaText()),'_blank');
 });
 
 document.getElementById('year').textContent=new Date().getFullYear();
