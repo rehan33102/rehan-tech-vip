@@ -438,7 +438,7 @@ img,svg,video{max-width:100%;height:auto}
 
 <header>
   <div class="wrap header-in">
-    <a class="logo" href="#home">REHAN<span>.</span></a>
+    <a class="logo" href="#home">REHAN <span>TECH</span></a>
     <div class="header-actions">
       <button class="icon-btn" id="themeBtn" aria-label="Toggle dark and light mode" title="Dark / Light">🌙</button>
       <button class="icon-btn burger" id="openNav" aria-label="Open menu"><i></i><i></i><i></i></button>
@@ -1084,12 +1084,12 @@ document.getElementById('year').textContent=new Date().getFullYear();
         else if(musicOn&&analyser){
           var bin=2+Math.floor(Math.pow(i/N,1.4)*90);
           var v=freqData[Math.min(bin,freqData.length-1)]/255;
-          target=24+v*14+level*6+2*Math.sin(t*3+phases[i]);
+          target=20+v*26+level*10+6*Math.sin(t*5+phases[i]);
         }else{
-          target=28+5*Math.sin(t*1.6+phases[i])+4*Math.sin(t*1.1+i*0.18)+2*Math.sin(t*2.4+i*0.4);
+          target=28+14*Math.sin(t*4.2+phases[i])+9*Math.sin(t*2.7+i*0.45)+6*Math.sin(t*6.1+i*1.1);
         }
-        target=Math.max(16,Math.min(42,target));
-        vals[i]+=(target-vals[i])*(musicOn?0.18:0.07);
+        target=Math.max(8,Math.min(52,target));
+        vals[i]+=(target-vals[i])*(musicOn?0.35:0.22);
         var len=vals[i];
         bars[i].setAttribute('y',(250-210-len).toFixed(1));
         bars[i].setAttribute('height',len.toFixed(1));
