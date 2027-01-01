@@ -84,8 +84,8 @@ header{position:fixed;top:0;left:0;right:0;z-index:100;background:color-mix(in s
 .socials svg{width:20px;height:20px;fill:currentColor}
 .hero-visual{position:relative;display:flex;justify-content:center;padding-top:120px}
 .circle-wrap{position:relative;width:min(460px,88vw);aspect-ratio:1}
-.dots{position:absolute;width:150px;height:150px;background-image:radial-gradient(var(--accent) 2.4px,transparent 2.4px);background-size:20px 20px;opacity:.55;z-index:0}
-.dots-tl{top:-70px;left:-46px}.dots-br{bottom:-26px;right:-46px}
+.dotgrid{position:absolute;width:150px;height:150px;background-image:radial-gradient(var(--accent) 2.4px,transparent 2.4px);background-size:20px 20px;opacity:.55;z-index:0}
+.dotgrid-tl{top:-70px;left:-46px}.dotgrid-br{bottom:-26px;right:-46px}
 .accent-circle{position:absolute;inset:0;background:var(--accent);border-radius:50%;opacity:.92}
 .accent-circle::after{content:"";position:absolute;inset:6%;border-radius:50%;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.35),transparent 55%)}
 .ring{position:absolute;inset:-22px;border:2px dashed var(--accent);border-radius:50%;animation:spin 26s linear infinite;opacity:.75}
@@ -269,7 +269,7 @@ footer small{color:var(--muted);font-weight:300}
 .car-ui{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:34px}
 .car-btn{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font-size:20px;transition:.3s}
 .car-btn:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
-.dots{display:flex;gap:9px}
+.car-dots{display:flex;gap:9px;align-items:center}
 .dot{width:11px;height:11px;border-radius:50%;border:2px solid var(--accent);background:transparent;cursor:pointer;padding:0;transition:.3s}
 .dot.on{background:var(--accent);transform:scale(1.25)}
 @media(max-width:980px){.car-track>*{flex-basis:calc((100% - 24px)/2)}.stats-strip{grid-template-columns:1fr 1fr}}
@@ -292,6 +292,74 @@ footer small{color:var(--muted);font-weight:300}
 .marquee-in{display:flex;gap:44px;white-space:nowrap;font-family:'Jost',sans-serif;font-weight:700;letter-spacing:3px;text-transform:uppercase;font-size:15px;animation:mq 26s linear infinite;width:max-content}
 .marquee-in span i{color:var(--accent);font-style:normal}
 @keyframes mq{to{transform:translateX(-50%)}}
+
+/* === Fix pass: hero proportion, services media, stats, mobile === */
+.hero::before{width:130px;height:130px;opacity:.18;right:4%;top:14%}
+.hero::after{width:110px;height:110px;opacity:.10}
+.hero-visual{padding-top:56px}
+.circle-wrap{width:min(372px,80vw)}
+.dotgrid{width:104px;height:104px;opacity:.32;background-size:18px 18px}
+.dotgrid-tl{top:-34px;left:-30px}.dotgrid-br{bottom:-16px;right:-30px}
+.ring{inset:-14px}.ring2{inset:-28px}
+.portrait{width:78%;bottom:0;clip-path:polygon(0 0,100% 0,97% 100%,3% 100%);-webkit-mask-image:linear-gradient(to bottom,#000 94%,transparent 100%);mask-image:linear-gradient(to bottom,#000 94%,transparent 100%)}
+.pill-1{bottom:11%;left:-7%}.pill-2{bottom:27%;right:-8%}.pill-3{bottom:-4%;right:2%}
+/* entrance animation like template */
+@keyframes riseIn{from{opacity:0;transform:translateY(36px)}to{opacity:1;transform:none}}
+@keyframes popIn{0%{opacity:0;transform:scale(.6) translateY(14px)}70%{transform:scale(1.06)}100%{opacity:1;transform:scale(1)}}
+@keyframes portraitIn{from{opacity:0;transform:translateX(-50%) translateY(46px)}to{opacity:1;transform:translateX(-50%) translateY(0)}}
+@keyframes gentleFloat{0%,100%{margin-bottom:0}50%{margin-bottom:8px}}
+.hero .eyebrow{animation:riseIn .8s .15s both}
+.hero h1 .fill{display:inline-block;animation:riseIn .85s .3s both}
+.hero h1 .stroke{display:inline-block;animation:riseIn .85s .48s both}
+.hero .role{animation:riseIn .8s .66s both}
+.hero .lead{animation:riseIn .8s .8s both}
+.hero .cv-row,.hero .btns,.hero .socials{animation:riseIn .8s .95s both}
+.accent-circle{animation:popIn .9s .35s both}
+.portrait{animation:portraitIn 1s .55s both,gentleFloat 5s 1.8s ease-in-out infinite}
+.pill{opacity:0;animation:popIn .7s both,float 4s ease-in-out infinite}
+.pill-1{animation-delay:1.15s,1.9s}.pill-2{animation-delay:1.32s,2.6s}.pill-3{animation-delay:1.49s,3.2s}
+/* services rich media cards */
+.svc-card{padding:0;display:flex;flex-direction:column}
+.svc-media{position:relative;height:196px;overflow:hidden;flex:none}
+.svc-media img{width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.22,1,.36,1)}
+.svc-card:hover .svc-media img,.svc-card:active .svc-media img{transform:scale(1.07)}
+.svc-media::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(18,35,29,.28),transparent 45%)}
+.svc-num{position:absolute;left:18px;bottom:12px;z-index:2;font-family:'Jost',sans-serif;font-size:44px;font-weight:800;line-height:1;color:transparent;-webkit-text-stroke:1.6px #fff;text-shadow:0 2px 14px rgba(0,0,0,.25)}
+.svc-tag{position:absolute;right:16px;top:14px;z-index:2;background:rgba(255,253,249,.92);color:#177a5e;font-family:'Jost',sans-serif;font-weight:700;font-size:11px;letter-spacing:2px;text-transform:uppercase;padding:6px 14px;border-radius:999px}
+.svc-body{padding:24px 26px 28px;display:flex;flex-direction:column;gap:8px;flex:1}
+.svc-body h3{font-size:23px}
+.svc-body p{flex:1}
+.svc-body .work-link{margin-top:6px}
+/* carousel UI clean, no overlap */
+.car-ui{margin-top:26px;position:relative;z-index:2}
+.car-progress{height:4px;background:var(--line);border-radius:99px;max-width:280px;margin:16px auto 0;overflow:hidden}
+.car-progress i{display:block;height:100%;width:20%;background:linear-gradient(90deg,var(--accent-dark),var(--accent));border-radius:99px;transition:width .55s cubic-bezier(.22,1,.36,1)}
+/* stats aligned Jost numbers */
+.stats-strip{gap:26px 18px;padding:0 6px}
+.stat b{font-family:'Jost',sans-serif;font-weight:800;font-size:clamp(36px,5vw,52px);color:var(--ink);display:flex;align-items:baseline;justify-content:center;gap:1px;line-height:1}
+.stat b .count{font-family:'Jost',sans-serif}
+.stat b em{font-style:normal;color:var(--accent);font-size:.82em}
+.stat span{display:block;margin-top:6px;font-family:'Caveat',cursive;font-size:25px;color:var(--muted);line-height:1.15}
+/* whatsapp float safe */
+.wa-float{width:56px;height:56px;right:18px;bottom:18px}
+.wa-float svg{width:28px;height:28px}
+@media(max-width:640px){
+  .hero{padding:104px 0 64px}
+  .hero-visual{padding-top:44px;margin-top:10px}
+  .circle-wrap{width:min(300px,78vw)}
+  .portrait{width:76%}
+  .pill{font-size:11.5px;padding:7px 12px}
+  .pill-1{left:-3%;bottom:9%}.pill-2{right:-3%;bottom:25%}.pill-3{right:0;bottom:-5%}
+  .svc-media{height:188px}
+  .svc-body{padding:22px 22px 26px}
+  .card{padding:28px 24px}.svc-card{padding:0}
+  .stats-strip{grid-template-columns:1fr 1fr;gap:30px 14px;margin-top:52px;padding-bottom:26px}
+  .stat b{font-size:40px}
+  .wa-float{width:52px;height:52px;right:14px;bottom:14px}
+  .wa-float svg{width:26px;height:26px}
+  section.block{padding:72px 0}
+}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
 </head>
 <body>
@@ -355,7 +423,7 @@ footer small{color:var(--muted);font-weight:300}
         <div class="ring2"></div>
         <div class="ring"></div>
         <div class="accent-circle"></div>
-        <div class="dots dots-tl"></div><div class="dots dots-br"></div>
+        <div class="dotgrid dotgrid-tl"></div><div class="dotgrid dotgrid-br"></div>
         <img class="portrait" src="assets/rehan-cutout.png" alt="Muhammad Rehan Tariq">
         <div class="pill pill-1"><b>20+</b> Projects</div>
         <div class="pill pill-2"><b>100%</b> Client Focus</div>
@@ -378,18 +446,18 @@ footer small{color:var(--muted);font-weight:300}
       <p class="sec-sub">One person, complete digital setup — website, design, automation and AI, handled end to end.</p>
     </div>
     <div class="carousel" data-carousel><div class="car-track">
-      <article class="card reveal"><div class="num">01</div><img class="svc-img" src="assets/service-web.svg" alt="Web development icon"><h3>Web Development</h3><p>Fast, responsive business websites built with clean code — landing pages to full multi-page sites that load quick and convert visitors into customers.</p></article>
-      <article class="card reveal"><div class="num">02</div><img class="svc-img" src="assets/service-design.svg" alt="Web design icon"><h3>Web Design</h3><p>Premium, modern design with a proper layout system — colours, typography and spacing that make your brand look established and trustworthy.</p></article>
-      <article class="card reveal"><div class="num">03</div><img class="svc-img" src="assets/service-automation.svg" alt="Automation icon"><h3>Automation</h3><p>Zapier and workflow automation that removes manual work — forms to sheets, auto messages, reminders and reports running on their own.</p></article>
-      <article class="card reveal"><div class="num">04</div><img class="svc-img" src="assets/service-ai.svg" alt="AI icon"><h3>AI Solutions</h3><p>Practical AI for real business — chat helpers, content tools and smart features integrated into your website, not gimmicks.</p></article>
-      <article class="card reveal"><div class="num">05</div><img class="svc-img" src="assets/service-business.svg" alt="Business website icon"><h3>Business Websites</h3><p>Complete online presence for shops and services — menus, price lists, booking and WhatsApp ordering built into one clean site.</p></article>
-      <article class="card reveal"><div class="num">06</div><img class="svc-img" src="assets/service-care.svg" alt="Care and growth icon"><h3>Care &amp; Growth</h3><p>Hosting, updates, speed fixes and ongoing improvements after launch — so your site keeps getting better, not older.</p></article>
-    </div><div class="car-ui"><button class="car-btn" data-prev aria-label="Previous">←</button><div class="dots"></div><button class="car-btn" data-next aria-label="Next">→</button></div></div>
+      <article class="card svc-card reveal"><div class="svc-media"><img src="assets/service-web-scene.svg" alt="Web Development illustration" loading="lazy"><span class="svc-num">01</span><span class="svc-tag">Websites</span></div><div class="svc-body"><h3>Web Development</h3><p>Fast, responsive business websites built with clean code — landing pages to full multi-page sites that load quick and convert visitors into customers.</p><a class="work-link" href="#pricing">See Pricing →</a></div></article>
+      <article class="card svc-card reveal"><div class="svc-media"><img src="assets/service-design-scene.svg" alt="Web Design illustration" loading="lazy"><span class="svc-num">02</span><span class="svc-tag">UI / UX</span></div><div class="svc-body"><h3>Web Design</h3><p>Premium, modern design with a proper layout system — colours, typography and spacing that make your brand look established and trustworthy.</p><a class="work-link" href="#pricing">See Pricing →</a></div></article>
+      <article class="card svc-card reveal"><div class="svc-media"><img src="assets/service-automation-scene.svg" alt="Automation illustration" loading="lazy"><span class="svc-num">03</span><span class="svc-tag">Zapier</span></div><div class="svc-body"><h3>Automation</h3><p>Zapier and workflow automation that removes manual work — forms to sheets, auto messages, reminders and reports running on their own.</p><a class="work-link" href="#pricing">See Pricing →</a></div></article>
+      <article class="card svc-card reveal"><div class="svc-media"><img src="assets/service-ai-scene.svg" alt="AI Solutions illustration" loading="lazy"><span class="svc-num">04</span><span class="svc-tag">Smart</span></div><div class="svc-body"><h3>AI Solutions</h3><p>Practical AI for real business — chat helpers, content tools and smart features integrated into your website, not gimmicks.</p><a class="work-link" href="#pricing">See Pricing →</a></div></article>
+      <article class="card svc-card reveal"><div class="svc-media"><img src="assets/service-business-scene.svg" alt="Business Websites illustration" loading="lazy"><span class="svc-num">05</span><span class="svc-tag">Shops</span></div><div class="svc-body"><h3>Business Websites</h3><p>Complete online presence for shops and services — menus, price lists, booking and WhatsApp ordering built into one clean site.</p><a class="work-link" href="#pricing">See Pricing →</a></div></article>
+      <article class="card svc-card reveal"><div class="svc-media"><img src="assets/service-care-scene.svg" alt="Care &amp; Growth illustration" loading="lazy"><span class="svc-num">06</span><span class="svc-tag">Support</span></div><div class="svc-body"><h3>Care &amp; Growth</h3><p>Hosting, updates, speed fixes and ongoing improvements after launch — so your site keeps getting better, not older.</p><a class="work-link" href="#pricing">See Pricing →</a></div></article>
+    </div><div class="car-ui"><button class="car-btn" data-prev aria-label="Previous">←</button><div class="car-dots"></div><button class="car-btn" data-next aria-label="Next">→</button></div><div class="car-progress"><i></i></div></div>
     <div class="stats-strip reveal">
-      <div class="stat"><b><span class="count" data-count="20">0</span>+</b><span>projects delivered</span></div>
+      <div class="stat"><b><span class="count" data-count="20">0</span><em>+</em></b><span>projects delivered</span></div>
       <div class="stat"><b><span class="count" data-count="6">0</span></b><span>core services</span></div>
-      <div class="stat"><b><span class="count" data-count="100">0</span>%</b><span>client focus</span></div>
-      <div class="stat"><b><span class="count" data-count="24">0</span>h</b><span>reply time</span></div>
+      <div class="stat"><b><span class="count" data-count="100">0</span><em>%</em></b><span>client focus</span></div>
+      <div class="stat"><b><span class="count" data-count="24">0</span><em>h</em></b><span>reply time</span></div>
     </div>
   </div>
 </section>
@@ -534,7 +602,7 @@ footer small{color:var(--muted);font-weight:300}
         <p>“He automated our follow-ups and reporting, and it just runs. Clear communication, honest timelines, and the design quality is genuinely premium.”</p>
         <div class="quote-who"><div class="avatar">F</div><div><b>Startup Founder</b><span>Tech Startup</span></div></div>
       </article>
-    </div><div class="car-ui"><button class="car-btn" data-prev aria-label="Previous">←</button><div class="dots"></div><button class="car-btn" data-next aria-label="Next">→</button></div></div>
+    </div><div class="car-ui"><button class="car-btn" data-prev aria-label="Previous">←</button><div class="car-dots"></div><button class="car-btn" data-next aria-label="Next">→</button></div><div class="car-progress"><i></i></div></div>
   </div>
 </section>
 
@@ -785,7 +853,7 @@ document.querySelectorAll('.acc').forEach(function(acc){
 
 // Carousels with dots + autoplay
 document.querySelectorAll('[data-carousel]').forEach(function(car){
-  var track=car.querySelector('.car-track'),cards=track.children,dotsBox=car.querySelector('.dots'),idx=0,timer;
+  var track=car.querySelector('.car-track'),cards=track.children,dotsBox=car.querySelector('.car-dots'),idx=0,timer;
   function perView(){return window.innerWidth<=640?1:(window.innerWidth<=980?2:3);}
   function maxIdx(){return Math.max(0,cards.length-perView());}
   function buildDots(){
@@ -799,7 +867,7 @@ document.querySelectorAll('[data-carousel]').forEach(function(car){
     idx=Math.max(0,Math.min(i,maxIdx()));
     var w=cards[0].getBoundingClientRect().width+24;
     track.style.transform='translateX('+(-idx*w)+'px)';
-    dotsBox.querySelectorAll('.dot').forEach(function(d,j){d.classList.toggle('on',j===idx);});
+    dotsBox.querySelectorAll('.dot').forEach(function(d,j){d.classList.toggle('on',j===idx);});var bar=car.querySelector('.car-progress i');if(bar)bar.style.width=((idx+1)/(maxIdx()+1)*100)+'%';
   }
   function restart(){clearInterval(timer);timer=setInterval(function(){go(idx>=maxIdx()?0:idx+1);},4200);}
   car.querySelector('[data-prev]').addEventListener('click',function(){go(idx-1<0?maxIdx():idx-1);restart();});
