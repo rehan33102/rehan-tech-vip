@@ -453,10 +453,14 @@ img,svg,video{max-width:100%;height:auto}
 @media(prefers-reduced-motion:reduce){#musicBtn.on::after,#musicBtn .m-bars i{animation:none}}
 
 .receipt-box{margin-top:22px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
-.receipt-box b{font-family:'Caveat',cursive;font-size:26px;color:var(--accent);display:block;margin-bottom:10px}
+.receipt-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.receipt-head b{font-family:'Caveat',cursive;font-size:26px;color:var(--accent)}
+.icon-download{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--muted);cursor:pointer;display:grid;place-items:center;transition:.25s}
+.icon-download:hover{color:var(--accent);border-color:var(--accent)}
+.icon-download svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .receipt-box img{width:min(340px,100%);margin:0 auto;border-radius:14px;box-shadow:var(--shadow)}
-.receipt-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
-.receipt-actions .btn{flex:1;min-width:200px;justify-content:center}
+.receipt-actions{margin-top:18px}
+.receipt-actions .btn{width:100%;justify-content:center}
 .acc-head:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 .name-pink{background:#ffc7dd;padding:0 18px;border-radius:14px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
 </style>
@@ -863,10 +867,10 @@ img,svg,video{max-width:100%;height:auto}
           <div class="field"><label for="f-budget">Budget (PKR)</label><input id="f-budget" type="text" placeholder="e.g. 35,000"></div>
         </div>
         <div class="field"><label for="f-msg">Project Details</label><textarea id="f-msg" placeholder="Please describe your project, requirements and deadline."></textarea></div>
-        <div class="performa-preview" id="performaPreview"><b>Your WhatsApp Message — Live Preview</b><span id="previewText"></span></div>
-        <div class="receipt-box"><b>🧾 Your Receipt — Live Preview</b><img id="receiptPreview" alt="Tec Rehan project receipt preview"><p class="form-note">On mobile, Send opens the share sheet — choose WhatsApp and the receipt picture is attached automatically. On desktop, the receipt downloads and WhatsApp opens with your message.</p></div>
-        <div class="receipt-actions"><button class="btn btn-solid" type="submit">💬 Send Receipt + Details via WhatsApp</button><button class="btn" type="button" id="downloadReceipt">⬇️ Download Receipt</button></div>
-        <p class="form-note">No spam and no obligation — your details will be sent directly to my WhatsApp in a ready-made format.</p>
+        <div class="performa-preview" id="performaPreview"><b>Message Preview</b><span id="previewText"></span></div>
+        <div class="receipt-box"><div class="receipt-head"><b>Project Summary</b><button class="icon-download" type="button" id="downloadReceipt" aria-label="Download project summary" title="Download"><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0 4.5-4.5M12 15 7.5 10.5M4 19h16"/></svg></button></div><img id="receiptPreview" alt="Tec Rehan project summary"></div>
+        <div class="receipt-actions"><button class="btn btn-solid" type="submit">Send via WhatsApp</button></div>
+        <p class="form-note">Your details open directly in WhatsApp, ready to send.</p>
       </form>
     </div>
   </div>
@@ -1079,7 +1083,7 @@ function performaText(){var d=formVals();return [
  '━━━━━━━━━━━━━━━',
  '👋 Hello! I want to start a project.',
  '',
- '🧾 *Receipt No:* '+receiptNo,
+ '🧾 *Reference:* '+receiptNo,
  '📅 *Date:* '+d.date,
  '━━━━━━━━━━━━━━━',
  '👤 *Name:* '+d.name,
@@ -1114,9 +1118,9 @@ function drawReceipt(){var d=formVals(),c=receiptCanvas,x=c.getContext('2d');
  x.fillStyle='#ffffff';x.textAlign='left';x.font='800 72px Jost, Arial';x.fillText('Tec Rehan',300,140);
  x.font='600 34px Poppins, Arial';x.fillText('Muhammad Rehan Tariq',302,192);
  x.font='400 29px Poppins, Arial';x.fillText('Web Developer • Designer • Automation',302,238);
- x.fillStyle='#17201c';x.font='800 46px Jost, Arial';x.fillText('🧾 PROJECT RECEIPT',110,450);
+ x.fillStyle='#17201c';x.font='800 46px Jost, Arial';x.fillText('PROJECT SUMMARY',110,450);
  x.font='500 30px Poppins, Arial';x.fillStyle='#6b716d';
- x.fillText('Receipt No: '+receiptNo,110,505);x.fillText('Date: '+d.date,640,505);
+ x.fillText('Reference: '+receiptNo,110,505);x.fillText('Date: '+d.date,640,505);
  x.strokeStyle='#29B48C';x.lineWidth=3;x.beginPath();x.moveTo(110,545);x.lineTo(970,545);x.stroke();
  var rows=[['👤 Name',d.name],['📧 Email',d.email],['📍 City',d.city],['🛠️ Service',d.service],['💰 Budget (PKR)',d.budget]];
  var y=625;x.textAlign='left';
@@ -1136,20 +1140,16 @@ var drawTimer;function updatePreview(){document.getElementById('previewText').te
   document.getElementById(id).addEventListener('input',updatePreview);
   document.getElementById(id).addEventListener('change',updatePreview);});
 updatePreview();drawReceipt();
-function receiptBlob(){drawReceipt();return new Promise(function(res){receiptCanvas.toBlob(res,'image/png');});}
-document.getElementById('downloadReceipt').addEventListener('click',async function(){
- var blob=await receiptBlob(),a=document.createElement('a');
- a.href=URL.createObjectURL(blob);a.download='Tec-Rehan-Receipt-'+receiptNo+'.png';a.click();
- setTimeout(function(){URL.revokeObjectURL(a.href);},4000);});
-document.getElementById('performa').addEventListener('submit',async function(e){e.preventDefault();
- var blob=await receiptBlob();
- var file=new File([blob],'Tec-Rehan-Receipt-'+receiptNo+'.png',{type:'image/png'});
- if(navigator.canShare&&navigator.canShare({files:[file]})){
-   try{await navigator.share({files:[file],title:'Tec Rehan Project Receipt',text:performaText()});return;}
-   catch(err){if(err&&err.name==='AbortError')return;}}
- var a=document.createElement('a');a.href=URL.createObjectURL(blob);
- a.download=file.name;a.click();setTimeout(function(){URL.revokeObjectURL(a.href);},4000);
- window.open('https://wa.me/923407560964?text='+encodeURIComponent(performaText()),'_blank');});
+function downloadSummary(){drawReceipt();var a=document.createElement('a');
+ a.href=receiptCanvas.toDataURL('image/png');
+ a.download='Tec-Rehan-Project-Summary-'+receiptNo+'.png';
+ document.body.appendChild(a);a.click();a.remove();}
+document.getElementById('downloadReceipt').addEventListener('click',downloadSummary);
+document.getElementById('performa').addEventListener('submit',function(e){e.preventDefault();
+ var url='https://wa.me/923407560964?text='+encodeURIComponent(performaText());
+ var win=window.open(url,'_blank');
+ try{downloadSummary();}catch(err){}
+ if(!win)window.location.href=url;});
 
 document.getElementById('year').textContent=new Date().getFullYear();
 </script>
