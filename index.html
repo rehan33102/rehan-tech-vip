@@ -451,6 +451,13 @@ img,svg,video{max-width:100%;height:auto}
 @keyframes mBar{from{transform:scaleY(.45)}to{transform:scaleY(1)}}
 @media(max-width:640px){#musicBtn{width:62px;height:62px;right:14px;bottom:86px}#musicBtn .m-label{display:block;right:72px;font-size:13.5px;padding:8px 14px}}
 @media(prefers-reduced-motion:reduce){#musicBtn.on::after,#musicBtn .m-bars i{animation:none}}
+
+.receipt-box{margin-top:22px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.receipt-box b{font-family:'Caveat',cursive;font-size:26px;color:var(--accent);display:block;margin-bottom:10px}
+.receipt-box img{width:min(340px,100%);margin:0 auto;border-radius:14px;box-shadow:var(--shadow)}
+.receipt-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+.receipt-actions .btn{flex:1;min-width:200px;justify-content:center}
+.acc-head:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 .name-pink{background:#ffc7dd;padding:0 18px;border-radius:14px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://tecrehan.vercel.app/#website", "name": "Tec Rehan", "alternateName": "Muhammad Rehan Tariq Portfolio", "url": "https://tecrehan.vercel.app/", "inLanguage": "en", "publisher": {"@id": "https://tecrehan.vercel.app/#person"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://tecrehan.vercel.app/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How long does a website take?", "acceptedAnswer": {"@type": "Answer", "text": "Starter sites usually 3–5 days, business sites 1–2 weeks depending on pages and content."}}, {"@type": "Question", "name": "Do you provide domain and hosting?", "acceptedAnswer": {"@type": "Answer", "text": "Yes — I set everything up for you. Free subdomain options are available, and a custom domain can be attached whenever you are ready."}}, {"@type": "Question", "name": "Can customers contact me on WhatsApp from the site?", "acceptedAnswer": {"@type": "Answer", "text": "Absolutely. Every site includes a WhatsApp button and a smart form that sends you the customer details in a clean format."}}, {"@type": "Question", "name": "What do you need from me to start?", "acceptedAnswer": {"@type": "Answer", "text": "Just your business name, services, prices and any photos or logo you have. I handle the rest."}}, {"@type": "Question", "name": "How much does a website cost in Pakistan?", "acceptedAnswer": {"@type": "Answer", "text": "Packages start at Rs. 15,000 for a starter site, Rs. 35,000 for a business website and Rs. 60,000 for a premium build with automation."}}]}]}</script></head>
@@ -640,30 +647,30 @@ img,svg,video{max-width:100%;height:auto}
       <div class="resume-col reveal">
         <h3><span class="script">Education</span> &amp; Learning</h3>
         <div class="acc open">
-          <button class="acc-head"><span><span class="y">ICS · Computer Science</span><span class="t">Superior College, Khanpur</span></span><span class="plus">+</span></button>
+          <button type="button" class="acc-head" aria-expanded="false"><span><span class="y">ICS · Computer Science</span><span class="t">Superior College, Khanpur</span></span><span class="plus">+</span></button>
           <div class="acc-body"><p>Intermediate in Computer Science — the foundation of my programming journey: logic, problem solving and how computers actually think.</p></div>
         </div>
         <div class="acc">
-          <button class="acc-head"><span><span class="y">Self-taught · Ongoing</span><span class="t">Web Development</span></span><span class="plus">+</span></button>
+          <button type="button" class="acc-head" aria-expanded="false"><span><span class="y">Self-taught · Ongoing</span><span class="t">Web Development</span></span><span class="plus">+</span></button>
           <div class="acc-body"><p>JavaScript, HTML/CSS, PHP and modern frameworks learned by building real, live products — not just tutorials. Every project shipped taught the next skill.</p></div>
         </div>
         <div class="acc">
-          <button class="acc-head"><span><span class="y">Self-taught · Ongoing</span><span class="t">Automation &amp; AI</span></span><span class="plus">+</span></button>
+          <button type="button" class="acc-head" aria-expanded="false"><span><span class="y">Self-taught · Ongoing</span><span class="t">Automation &amp; AI</span></span><span class="plus">+</span></button>
           <div class="acc-body"><p>Zapier workflows, API integrations and AI tooling — learning by automating real business processes: forms, messages, reminders and reports.</p></div>
         </div>
       </div>
       <div class="resume-col reveal">
         <h3><span class="script">Experience</span> &amp; Work</h3>
         <div class="acc open">
-          <button class="acc-head"><span><span class="y">Founder · Present</span><span class="t">REHAN TECH</span></span><span class="plus">+</span></button>
+          <button type="button" class="acc-head" aria-expanded="false"><span><span class="y">Founder · Present</span><span class="t">REHAN TECH</span></span><span class="plus">+</span></button>
           <div class="acc-body"><p>My own studio for website development, design and automation. I handle everything — client communication, design, code, deployment and support.</p></div>
         </div>
         <div class="acc">
-          <button class="acc-head"><span><span class="y">Operations</span><span class="t">Paragon Logistics</span></span><span class="plus">+</span></button>
+          <button type="button" class="acc-head" aria-expanded="false"><span><span class="y">Operations</span><span class="t">Paragon Logistics</span></span><span class="plus">+</span></button>
           <div class="acc-body"><p>Built the digital side of a US trucking dispatch operation — brand materials, promo content and the systems behind client communication.</p></div>
         </div>
         <div class="acc">
-          <button class="acc-head"><span><span class="y">Production</span><span class="t">Content Production</span></span><span class="plus">+</span></button>
+          <button type="button" class="acc-head" aria-expanded="false"><span><span class="y">Production</span><span class="t">Content Production</span></span><span class="plus">+</span></button>
           <div class="acc-body"><p>End-to-end digital content production — scripting, voice, editing, thumbnails and publishing pipelines run on a daily schedule with strict quality checks.</p></div>
         </div>
       </div>
@@ -815,10 +822,10 @@ img,svg,video{max-width:100%;height:auto}
   <div class="wrap">
     <div class="sec-head reveal"><div class="eyebrow">— common questions</div><h2 class="sec-title">F<span class="solid">AQ</span></h2></div>
     <div class="faq-wrap reveal">
-      <div class="acc open"><button class="acc-head"><span><span class="t">How long does a website take?</span></span><span class="plus">+</span></button><div class="acc-body"><p>Starter sites usually 3–5 days, business sites 1–2 weeks depending on pages and content.</p></div></div>
-      <div class="acc"><button class="acc-head"><span><span class="t">Do you provide domain and hosting?</span></span><span class="plus">+</span></button><div class="acc-body"><p>Yes — I set everything up for you. Free subdomain options are available, and a custom domain can be attached whenever you are ready.</p></div></div>
-      <div class="acc"><button class="acc-head"><span><span class="t">Can customers contact me on WhatsApp from the site?</span></span><span class="plus">+</span></button><div class="acc-body"><p>Absolutely. Every site includes a WhatsApp button and a smart form that sends you the customer's details in a clean format.</p></div></div>
-      <div class="acc"><button class="acc-head"><span><span class="t">What do you need from me to start?</span></span><span class="plus">+</span></button><div class="acc-body"><p>Just your business name, services, prices and any photos or logo you have. I handle the rest.</p></div></div>
+      <div class="acc open"><button type="button" class="acc-head" aria-expanded="false"><span><span class="t">How long does a website take?</span></span><span class="plus">+</span></button><div class="acc-body"><p>Starter sites usually 3–5 days, business sites 1–2 weeks depending on pages and content.</p></div></div>
+      <div class="acc"><button type="button" class="acc-head" aria-expanded="false"><span><span class="t">Do you provide domain and hosting?</span></span><span class="plus">+</span></button><div class="acc-body"><p>Yes — I set everything up for you. Free subdomain options are available, and a custom domain can be attached whenever you are ready.</p></div></div>
+      <div class="acc"><button type="button" class="acc-head" aria-expanded="false"><span><span class="t">Can customers contact me on WhatsApp from the site?</span></span><span class="plus">+</span></button><div class="acc-body"><p>Absolutely. Every site includes a WhatsApp button and a smart form that sends you the customer's details in a clean format.</p></div></div>
+      <div class="acc"><button type="button" class="acc-head" aria-expanded="false"><span><span class="t">What do you need from me to start?</span></span><span class="plus">+</span></button><div class="acc-body"><p>Just your business name, services, prices and any photos or logo you have. I handle the rest.</p></div></div>
     </div>
   </div>
 </section>
@@ -857,7 +864,8 @@ img,svg,video{max-width:100%;height:auto}
         </div>
         <div class="field"><label for="f-msg">Project Details</label><textarea id="f-msg" placeholder="Please describe your project, requirements and deadline."></textarea></div>
         <div class="performa-preview" id="performaPreview"><b>Your WhatsApp Message — Live Preview</b><span id="previewText"></span></div>
-        <button class="btn btn-solid" type="submit" style="margin-top:24px">Send via WhatsApp →</button>
+        <div class="receipt-box"><b>🧾 Your Receipt — Live Preview</b><img id="receiptPreview" alt="Tec Rehan project receipt preview"><p class="form-note">On mobile, Send opens the share sheet — choose WhatsApp and the receipt picture is attached automatically. On desktop, the receipt downloads and WhatsApp opens with your message.</p></div>
+        <div class="receipt-actions"><button class="btn btn-solid" type="submit">💬 Send Receipt + Details via WhatsApp</button><button class="btn" type="button" id="downloadReceipt">⬇️ Download Receipt</button></div>
         <p class="form-note">No spam and no obligation — your details will be sent directly to my WhatsApp in a ready-made format.</p>
       </form>
     </div>
@@ -962,13 +970,13 @@ sio.observe(document.getElementById('skillsGrid'));
 document.querySelectorAll('.acc').forEach(function(acc){
   var head=acc.querySelector('.acc-head'),body=acc.querySelector('.acc-body');
   function setH(){body.style.maxHeight=acc.classList.contains('open')?body.scrollHeight+'px':'0px';}
-  setH();
+  head.setAttribute('aria-expanded',acc.classList.contains('open')?'true':'false');setH();
   head.addEventListener('click',function(){
     var col=acc.parentElement;
     col.querySelectorAll('.acc').forEach(function(o){
       if(o!==acc){o.classList.remove('open');o.querySelector('.acc-body').style.maxHeight='0px';}
     });
-    acc.classList.toggle('open');setH();
+    var willOpen=!acc.classList.contains('open');acc.classList.toggle('open',willOpen);head.setAttribute('aria-expanded',willOpen?'true':'false');setH();
   });
 });
 
@@ -1060,38 +1068,93 @@ document.querySelectorAll('[data-plan]').forEach(function(a){
   });
 });
 
-// Contact performa -> WhatsApp (exact filled details, live preview)
-function performaText(){
-  var v=function(id){return document.getElementById(id).value.trim();};
-  return [
-    'Hello REHAN TECH, I want to start a project.',
-    '',
-    '— Project Inquiry —',
-    'Name: '+(v('f-name')||'-'),
-    'Email: '+(v('f-email')||'-'),
-    'City: '+(v('f-city')||'-'),
-    'Service Needed: '+document.getElementById('f-service').value,
-    'Budget (PKR): '+(v('f-budget')||'-'),
-    'Project Details: '+(v('f-msg')||'-'),
-    '',
-    'Please contact me with the next steps. Thank you!'
-  ].join('\n');
-}
-function updatePreview(){document.getElementById('previewText').textContent=performaText();}
+// Contact performa -> WhatsApp (stylish emoji format + automated receipt picture)
+var receiptNo='TR-'+new Date().toISOString().slice(0,10).replace(/-/g,'')+'-'+Math.random().toString(36).slice(2,6).toUpperCase();
+function formVals(){var v=function(id){return document.getElementById(id).value.trim();};
+ return {name:v('f-name')||'-',email:v('f-email')||'-',city:v('f-city')||'-',service:document.getElementById('f-service').value,budget:v('f-budget')||'-',msg:v('f-msg')||'-',
+ date:new Date().toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'})};}
+function performaText(){var d=formVals();return [
+ '🌟 *NEW PROJECT INQUIRY* 🌟',
+ '💎 *Tec Rehan — REHAN TECH*',
+ '━━━━━━━━━━━━━━━',
+ '👋 Hello! I want to start a project.',
+ '',
+ '🧾 *Receipt No:* '+receiptNo,
+ '📅 *Date:* '+d.date,
+ '━━━━━━━━━━━━━━━',
+ '👤 *Name:* '+d.name,
+ '📧 *Email:* '+d.email,
+ '📍 *City:* '+d.city,
+ '🛠️ *Service Needed:* '+d.service,
+ '💰 *Budget (PKR):* '+d.budget,
+ '📝 *Project Details:*',
+ d.msg,
+ '━━━━━━━━━━━━━━━',
+ '🚀 Please contact me with the next steps.',
+ '🙏 Thank you!',
+ '🌐 tecrehan.vercel.app'].join('\n');}
+function wrapText(ctx,text,x,y,maxW,lh,maxLines){var words=String(text).split(/\s+/),line='',lines=0;
+ for(var i=0;i<words.length;i++){var test=line?line+' '+words[i]:words[i];
+  if(ctx.measureText(test).width>maxW&&line){ctx.fillText(line,x,y);y+=lh;lines++;if(lines>=maxLines)return y;line=words[i];}else line=test;}
+ if(line&&lines<maxLines){ctx.fillText(line,x,y);y+=lh;}return y;}
+var receiptCanvas=document.createElement('canvas');receiptCanvas.width=1080;receiptCanvas.height=1350;
+var rehanPhoto=new Image();rehanPhoto.onload=function(){drawReceipt();};rehanPhoto.src='assets/rehan.jpg';
+function drawReceipt(){var d=formVals(),c=receiptCanvas,x=c.getContext('2d');
+ x.fillStyle='#f4efe8';x.fillRect(0,0,1080,1350);
+ x.fillStyle='#29B48C';x.fillRect(0,0,1080,300);
+ x.fillStyle='#ffc7dd';x.fillRect(0,300,1080,14);
+ x.fillStyle='#fffdf9';x.beginPath();x.roundRect(60,360,960,850,36);x.fill();
+ x.strokeStyle='rgba(23,32,28,.14)';x.lineWidth=2;x.stroke();
+ // photo circle
+ x.save();x.beginPath();x.arc(170,150,92,0,Math.PI*2);x.clip();
+ if(rehanPhoto.complete&&rehanPhoto.naturalWidth){var sc=Math.max(184/rehanPhoto.naturalWidth,184/rehanPhoto.naturalHeight);
+  x.drawImage(rehanPhoto,170-rehanPhoto.naturalWidth*sc/2,150-rehanPhoto.naturalHeight*sc/2-30,rehanPhoto.naturalWidth*sc,rehanPhoto.naturalHeight*sc);}
+ else{x.fillStyle='#17201c';x.fillRect(78,58,184,184);}x.restore();
+ x.lineWidth=7;x.strokeStyle='#ffffff';x.beginPath();x.arc(170,150,92,0,Math.PI*2);x.stroke();
+ x.fillStyle='#ffffff';x.textAlign='left';x.font='800 72px Jost, Arial';x.fillText('Tec Rehan',300,140);
+ x.font='600 34px Poppins, Arial';x.fillText('Muhammad Rehan Tariq',302,192);
+ x.font='400 29px Poppins, Arial';x.fillText('Web Developer • Designer • Automation',302,238);
+ x.fillStyle='#17201c';x.font='800 46px Jost, Arial';x.fillText('🧾 PROJECT RECEIPT',110,450);
+ x.font='500 30px Poppins, Arial';x.fillStyle='#6b716d';
+ x.fillText('Receipt No: '+receiptNo,110,505);x.fillText('Date: '+d.date,640,505);
+ x.strokeStyle='#29B48C';x.lineWidth=3;x.beginPath();x.moveTo(110,545);x.lineTo(970,545);x.stroke();
+ var rows=[['👤 Name',d.name],['📧 Email',d.email],['📍 City',d.city],['🛠️ Service',d.service],['💰 Budget (PKR)',d.budget]];
+ var y=625;x.textAlign='left';
+ rows.forEach(function(r){x.fillStyle='#6b716d';x.font='600 30px Poppins, Arial';x.fillText(r[0],110,y);
+  x.fillStyle='#17201c';x.font='600 32px Poppins, Arial';y=wrapText(x,r[1],430,y,520,42,2)+28;});
+ x.fillStyle='#6b716d';x.font='600 30px Poppins, Arial';x.fillText('📝 Project Details',110,y);y+=52;
+ x.fillStyle='#17201c';x.font='400 32px Poppins, Arial';y=wrapText(x,d.msg,110,y,860,44,4);
+ x.fillStyle='#29B48C';x.beginPath();x.roundRect(110,1090,860,86,43);x.fill();
+ x.fillStyle='#ffffff';x.font='700 32px Jost, Arial';x.textAlign='center';
+ x.fillText('💬 WhatsApp: +92 340-7560964',540,1145);
+ x.fillStyle='#6b716d';x.font='500 28px Poppins, Arial';
+ x.fillText('🌐 tecrehan.vercel.app  •  Thank you! 🙏',540,1285);
+ var img=document.getElementById('receiptPreview');if(img)img.src=c.toDataURL('image/png');}
+var drawTimer;function updatePreview(){document.getElementById('previewText').textContent=performaText();
+ clearTimeout(drawTimer);drawTimer=setTimeout(drawReceipt,250);}
 ['f-name','f-email','f-city','f-service','f-budget','f-msg'].forEach(function(id){
   document.getElementById(id).addEventListener('input',updatePreview);
-  document.getElementById(id).addEventListener('change',updatePreview);
-});
-updatePreview();
-document.getElementById('performa').addEventListener('submit',function(e){
-  e.preventDefault();
-  window.open('https://wa.me/923407560964?text='+encodeURIComponent(performaText()),'_blank');
-});
+  document.getElementById(id).addEventListener('change',updatePreview);});
+updatePreview();drawReceipt();
+function receiptBlob(){drawReceipt();return new Promise(function(res){receiptCanvas.toBlob(res,'image/png');});}
+document.getElementById('downloadReceipt').addEventListener('click',async function(){
+ var blob=await receiptBlob(),a=document.createElement('a');
+ a.href=URL.createObjectURL(blob);a.download='Tec-Rehan-Receipt-'+receiptNo+'.png';a.click();
+ setTimeout(function(){URL.revokeObjectURL(a.href);},4000);});
+document.getElementById('performa').addEventListener('submit',async function(e){e.preventDefault();
+ var blob=await receiptBlob();
+ var file=new File([blob],'Tec-Rehan-Receipt-'+receiptNo+'.png',{type:'image/png'});
+ if(navigator.canShare&&navigator.canShare({files:[file]})){
+   try{await navigator.share({files:[file],title:'Tec Rehan Project Receipt',text:performaText()});return;}
+   catch(err){if(err&&err.name==='AbortError')return;}}
+ var a=document.createElement('a');a.href=URL.createObjectURL(blob);
+ a.download=file.name;a.click();setTimeout(function(){URL.revokeObjectURL(a.href);},4000);
+ window.open('https://wa.me/923407560964?text='+encodeURIComponent(performaText()),'_blank');});
 
 document.getElementById('year').textContent=new Date().getFullYear();
 </script>
 <button id="toTop" aria-label="Back to top">↑</button>
-<script>var tt=document.getElementById("toTop");window.addEventListener("scroll",function(){tt.classList.toggle("show",window.scrollY>700)},{passive:true});tt.addEventListener("click",function(){window.scrollTo({top:0,behavior:"smooth"})});document.querySelectorAll("#faq .acc").forEach(function(acc){var head=acc.querySelector(".acc-head"),body=acc.querySelector(".acc-body");function setH(){body.style.maxHeight=acc.classList.contains("open")?body.scrollHeight+"px":"0px"}setH();head.addEventListener("click",function(){acc.classList.toggle("open");setH()})});</script>
+<script>var tt=document.getElementById("toTop");window.addEventListener("scroll",function(){tt.classList.toggle("show",window.scrollY>700)},{passive:true});tt.addEventListener("click",function(){window.scrollTo({top:0,behavior:"smooth"})});</script>
 
 <script>
 /* Circular equalizer ring around portrait + soft background music (WebAudio, original ambient loop) */
